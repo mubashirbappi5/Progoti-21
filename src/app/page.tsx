@@ -23,122 +23,164 @@ export default function HomePage() {
 
   const cardIcons = [Users, Sparkles, ImageIcon, Mail];
 
+  const heroStats =
+    lang === "bn"
+      ? [
+          { num: "২০০৫", label: "বিদ্যালয় স্থাপিত" },
+          { num: "২০২১", label: "এসএসসি ব্যাচ" },
+          { num: "প্রগতি ২১", label: "একতা ও বন্ধুত্ব" },
+        ]
+      : [
+          { num: "2005", label: "School Est." },
+          { num: "2021", label: "SSC Batch" },
+          { num: "Progoti 21", label: "Unity & Bond" },
+        ];
+
   return (
     <div className="flex flex-col bg-slate-50">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-white via-amber-50/30 to-white border-b border-slate-200 py-14 sm:py-24 px-4 sm:px-6 lg:px-8 text-center">
-        <div className="max-w-4xl mx-auto">
-          {/* Logo & School Badge */}
-          <div className="flex flex-col items-center justify-center mb-6">
-            <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-slate-200 bg-white p-2 shadow-md mb-4">
-              <Image
-                src="/images/logo.jpg"
-                alt="Progoti 21 Logo"
-                fill
-                className="object-contain p-1"
-                priority
-              />
-            </div>
+      {/* Split Editorial Hero Section */}
+      <section className="relative overflow-hidden bg-white border-b border-slate-200">
+        {/* Subtle Warm Dot Grid & Soft Corner Tint */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#f59e0b1a_1px,transparent_1px)] [background-size:22px_22px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-100/50 blur-3xl"
+        />
 
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 border border-amber-500/25 shadow-sm">
-              <School className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span>{t.brand.batchBadge}</span>
-            </div>
-          </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Typography, CTAs & Stats */}
+            <div className="lg:col-span-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 border border-amber-500/25 shadow-sm mb-5">
+                <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                <School className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <span>{t.brand.batchBadge}</span>
+              </div>
 
-          <p className="text-amber-700 font-semibold text-xs sm:text-sm tracking-widest uppercase mb-3">
-            {h.eyebrow}
-          </p>
-
-          <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
-            {h.heading}
-          </h1>
-
-          <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            {h.description}
-          </p>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Link
-              href="/about"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-base bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-md shadow-amber-500/20 active:scale-[0.98] transition-all"
-            >
-              <span>{h.ctaPrimary}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <Link
-              href="/gallery"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-base text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 shadow-sm transition-all"
-            >
-              <ImageIcon className="w-4 h-4 text-amber-600" />
-              <span>{h.ctaSecondary}</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Campus & Institution Showcase */}
-      <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Main Wide Campus Image Card */}
-          <div className="lg:col-span-8 relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-900 min-h-[300px] sm:min-h-[400px] shadow-md group">
-            <Image
-              src="/images/gallery/campus-wide.jpg"
-              alt={t.brand.school}
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-slate-950 mb-2 shadow-sm">
-                <MapPin className="w-3.5 h-3.5" />
-                {h.campusTag}
-              </span>
-              <h2 className="text-xl sm:text-3xl font-bold tracking-tight">
-                {t.brand.school}
-              </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
-                {h.campusDesc}
+              <p className="text-amber-700 font-bold text-xs sm:text-sm tracking-widest uppercase mb-2.5">
+                {h.eyebrow}
               </p>
-            </div>
-          </div>
 
-          {/* Side Cards: School Gate & Batch Hangout */}
-          <div className="lg:col-span-4 flex flex-col gap-6">
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-900 h-48 sm:h-[188px] shadow-md group">
-              <Image
-                src="/images/gallery/school-gate.jpg"
-                alt={h.gateTitle}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                <p className="text-[11px] font-semibold text-amber-400">
-                  {h.gateTag}
-                </p>
-                <h3 className="text-sm sm:text-base font-bold">{h.gateTitle}</h3>
+              <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.18]">
+                {h.heading}
+              </h1>
+
+              <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                {h.description}
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                <Link
+                  href="/about"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-base bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-md shadow-amber-500/20 active:scale-[0.98] transition-all"
+                >
+                  <span>{h.ctaPrimary}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <Link
+                  href="/gallery"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-base text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 shadow-sm transition-all"
+                >
+                  <ImageIcon className="w-4 h-4 text-amber-600" />
+                  <span>{h.ctaSecondary}</span>
+                </Link>
+              </div>
+
+              {/* Quick Batch Stats Strip */}
+              <div className="mt-9 pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                {heroStats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-lg sm:text-2xl font-bold text-slate-900">
+                      {stat.num}
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200 bg-slate-900 h-48 sm:h-[188px] shadow-md group">
-              <Image
-                src="/images/gallery/batch-group-3.jpg"
-                alt={h.hangoutTitle}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                <p className="text-[11px] font-semibold text-amber-400">
-                  {h.hangoutTag}
-                </p>
-                <h3 className="text-sm sm:text-base font-bold">
-                  {h.hangoutTitle}
-                </h3>
+            {/* Right Column: Eye-Catching Layered Photo Collage */}
+            <div className="lg:col-span-6">
+              <div className="rounded-[2rem] bg-gradient-to-br from-amber-100/70 via-amber-50/40 to-slate-100 p-3 sm:p-4 border border-amber-200/60 shadow-xl shadow-slate-200/60">
+                {/* Main Campus Frame */}
+                <div className="relative h-56 sm:h-72 w-full rounded-2xl overflow-hidden bg-slate-900 border border-white/60 shadow-sm group">
+                  <Image
+                    src="/images/gallery/campus-wide.jpg"
+                    alt={t.brand.school}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
+
+                  {/* Official Logo Emblem */}
+                  <div className="absolute top-3 left-3 w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/95 backdrop-blur-sm p-1 shadow-lg border border-slate-200">
+                    <div className="relative w-full h-full">
+                      <Image
+                        src="/images/logo.jpg"
+                        alt="Progoti 21 Logo"
+                        fill
+                        className="object-contain"
+                        priority
+                      />
+                    </div>
+                  </div>
+
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950 mb-1.5 shadow-sm">
+                      <MapPin className="w-3 h-3" />
+                      {h.campusTag}
+                    </span>
+                    <h2 className="text-base sm:text-xl font-bold tracking-tight">
+                      {t.brand.school}
+                    </h2>
+                  </div>
+                </div>
+
+                {/* Bottom 2-Card Mini Collage */}
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-3 sm:mt-4">
+                  <div className="relative h-32 sm:h-40 rounded-2xl overflow-hidden bg-slate-900 border border-white/60 shadow-sm group">
+                    <Image
+                      src="/images/gallery/school-gate.jpg"
+                      alt={h.gateTitle}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-amber-400 truncate">
+                        {h.gateTag}
+                      </p>
+                      <h3 className="text-xs sm:text-sm font-bold truncate">
+                        {h.gateTitle}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="relative h-32 sm:h-40 rounded-2xl overflow-hidden bg-slate-900 border border-white/60 shadow-sm group">
+                    <Image
+                      src="/images/gallery/batch-group-3.jpg"
+                      alt={h.hangoutTitle}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-amber-400 truncate">
+                        {h.hangoutTag}
+                      </p>
+                      <h3 className="text-xs sm:text-sm font-bold truncate">
+                        {h.hangoutTitle}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -146,7 +188,7 @@ export default function HomePage() {
       </section>
 
       {/* Explore Multiple Pages Section */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 mb-2 border border-amber-500/20">
             <Sparkles className="w-3.5 h-3.5" />

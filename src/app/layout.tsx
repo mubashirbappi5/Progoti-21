@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata: Metadata = {
   title: "প্রগতি ২১ – শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন | অফিসিয়াল ওয়েবসাইট",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     "শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন",
     "এসএসসি ব্যাচ ২০২১",
     "SSC Batch 2021",
-    "প্রগতি ২১ অফিসিয়াল",
+    "Progoti 21 Official",
   ],
   authors: [{ name: "প্রগতি ২১" }],
   icons: {
@@ -48,9 +49,11 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
-        <Navbar />
-        <main className="flex-1 flex flex-col">{children}</main>
-        <Footer />
+        <LanguageProvider>
+          <Navbar />
+          <main className="flex-1 flex flex-col">{children}</main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

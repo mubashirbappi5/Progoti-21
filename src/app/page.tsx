@@ -2,8 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Calendar,
-  UtensilsCrossed,
-  Gift,
   Users,
   ArrowRight,
   Heart,
@@ -11,31 +9,43 @@ import {
   School,
   MapPin,
   Sparkles,
+  BookOpen,
+  Award,
+  Camera,
+  Mail,
+  CheckCircle2,
 } from "lucide-react";
 import PhotoGallery from "@/components/PhotoGallery";
 
 export default function HomePage() {
-  const highlights = [
-    {
-      icon: Calendar,
-      title: "পুনর্মিলনীর তারিখ",
-      desc: "ঈদের ২য় দিন, ৩য় দিন অথবা আপনার সুবিধাজনক যেকোনো তারিখ বেছে নিন।",
-    },
-    {
-      icon: UtensilsCrossed,
-      title: "খাবার মেনু",
-      desc: "কাচ্চি বিরিয়ানি, মোরগ পোলাও নাকি ফ্রাইড রাইস—পছন্দের মেনু নির্বাচন করুন।",
-    },
-    {
-      icon: Gift,
-      title: "স্মারক ও উপহার",
-      desc: "ব্যাচের লোগো খচিত প্রিমিয়াম গিফট বক্স অথবা স্পেশাল ব্যাচ টি-শার্ট।",
-    },
+  const activities = [
     {
       icon: Users,
-      title: "অনুষ্ঠান ও আয়োজন",
-      desc: "আড্ডা, স্মৃতিচারণ ও গান-বাজনাসহ আপনার পছন্দের আয়োজন সরাসরি লিখে দিন।",
+      title: "বন্ধুত্ব ও নেটওয়ার্কিং",
+      desc: "সকল সহপাঠীদের সাথে সার্বক্ষণিক যোগাযোগ, পারস্পরিক সহযোগিতা এবং বিপদে-আপদে একে অপরের পাশে থাকা।",
     },
+    {
+      icon: Calendar,
+      title: "বার্ষিক মিলনমেলা ও আড্ডা",
+      desc: "ঈদ ও বিশেষ উৎসবগুলোতে সকল বন্ধুদের নিয়ে প্রিয় ক্যাম্পাসে আনন্দঘন পুনর্মিলনী ও আড্ডার আয়োজন।",
+    },
+    {
+      icon: Heart,
+      title: "সামাজিক ও মানবিক উদ্যোগ",
+      desc: "রক্তদান, শীতার্তদের মাঝে বস্ত্র বিতরণ এবং সমাজের কল্যাণমূলক কাজে প্রগতি ২১-এর সম্মিলিত অংশগ্রহণ।",
+    },
+    {
+      icon: Camera,
+      title: "সোনালী স্মৃতি সংরক্ষণ",
+      desc: "বিদ্যালয় জীবনের ছবি, গল্প এবং বন্ধুদের সাফল্য ও অর্জনগুলোকে এক প্ল্যাটফর্মে যত্ন করে ধরে রাখা।",
+    },
+  ];
+
+  const batchFacts = [
+    { label: "প্রতিষ্ঠান", value: "শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন" },
+    { label: "ব্যাচের নাম", value: "প্রগতি ২১ (Progoti 21)" },
+    { label: "এসএসসি ব্যাচ", value: "২০২১" },
+    { label: "প্রতিষ্ঠা ও মূলমন্ত্র", value: "একতা • বন্ধুত্ব • প্রগতি" },
   ];
 
   return (
@@ -62,24 +72,24 @@ export default function HomePage() {
           </div>
 
           <p className="text-slate-500 font-medium text-xs sm:text-sm tracking-widest uppercase mb-2">
-            প্রগতি ২১ • ঈদুল ফিতর পুনর্মিলনী ২০২৭
+            প্রগতি ২১ • অফিসিয়াল ওয়েবসাইট
           </p>
 
           <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
-            আসুন আমাদের পুনর্মিলনীকে স্মরণীয় করে তুলি!
+            বন্ধুত্বের অটুট বন্ধন, একসাথে এগিয়ে চলার প্রত্যয়!
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            ঈদুল ফিতরের পর আমরা সকল বন্ধুরা আবারও প্রিয় ক্যাম্পাসের প্রাঙ্গণে একসাথে মিলিত হতে যাচ্ছি।
-            আপনার মূল্যবান মতামত শেয়ার করুন এবং একটি অবিস্মরণীয় পুনর্মিলনী আয়োজনে সাহায্য করুন।
+            শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতনের এসএসসি ২০২১ ব্যাচ &lsquo;প্রগতি ২১&rsquo;-এর অফিসিয়াল প্ল্যাটফর্মে স্বাগতম।
+            আমাদের সোনালী স্মৃতি, সামাজিক উদ্যোগ এবং বন্ধুদের চিরন্তন মিলনমেলার গল্প এখানেই।
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              href="/survey"
+              href="#about"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-semibold text-base bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition-colors"
             >
-              <span>আপনার মতামত দিন</span>
+              <span>আমাদের সম্পর্কে জানুন</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 
@@ -107,17 +117,17 @@ export default function HomePage() {
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-            
+
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-slate-950 mb-2">
                 <MapPin className="w-3.5 h-3.5" />
-                আমাদের মিলনমেলার স্মৃতিময় প্রাঙ্গণ
+                আমাদের প্রাণের বিদ্যাপীঠ
               </span>
               <h2 className="text-xl sm:text-3xl font-bold tracking-tight">
                 শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন
               </h2>
               <p className="mt-1.5 text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
-                যেখানে কেটেছে সোনালী শৈশব ও কৈশোরের বাঁধভাঙা আনন্দের দিনগুলো। সেখানেই আবার বসবে আমাদের প্রগতি ২১-এর বন্ধুদের প্রাণের আড্ডা।
+                যেখানে কেটেছে সোনালী শৈশব ও কৈশোরের বাঁধভাঙা আনন্দের দিনগুলো। এখান থেকেই শুরু হয়েছিল প্রগতি ২১-এর একসাথে পথচলা।
               </p>
             </div>
           </div>
@@ -157,19 +167,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Feature Highlights Section */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      {/* About Progoti 21 Section */}
+      <section id="about" className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 border border-amber-500/20">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>আমাদের পরিচয়</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+              প্রগতি ২১ — একটি পরিবার, একটি অনুভূতি
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন থেকে ২০২১ সালে এসএসসি উত্তীর্ণ সকল সহপাঠীদের সম্মিলিত সংগঠন ও প্রাণের ঠিকানা হলো &lsquo;প্রগতি ২১&rsquo;। বিদ্যালয়ের গণ্ডি পেরিয়ে আমরা আজ বিভিন্ন কলেজ, বিশ্ববিদ্যালয় ও কর্মক্ষেত্রে ছড়িয়ে ছিটিয়ে থাকলেও আমাদের বন্ধুত্বের বন্ধন রয়ে গেছে আগের মতোই অটুট।
+            </p>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              সময়ের সাথে সাথে আমাদের সম্পর্ককে আরও দৃঢ় করতে, একে অপরের সুখে-দুঃখে পাশে দাঁড়াতে এবং সমাজে ইতিবাচক ভূমিকা রাখতে আমাদের এই ঐক্যবদ্ধ পথচলা।
+            </p>
+
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                "সকল সহপাঠীদের মধ্যে দৃঢ় ভ্রাতৃত্ব ও সৌহার্দ্য",
+                "নিয়মিত আড্ডা, মিলনমেলা ও স্মৃতিচারণ",
+                "মানবিক ও সামাজিক কল্যাণমূলক কার্যক্রম",
+                "একে অপরের শিক্ষা ও ক্যারিয়ারে সহযোগিতা",
+              ].map((point) => (
+                <div key={point} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                  <span>{point}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+              <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0">
+                  <Award className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">সংক্ষিপ্ত পরিচিতি</h3>
+                  <p className="text-xs text-slate-500">অফিসিয়াল ব্যাচ তথ্য</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {batchFacts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-2 border-b border-slate-100 last:border-0"
+                  >
+                    <span className="text-xs text-slate-500 font-medium">{fact.label}</span>
+                    <span className="text-sm font-bold text-slate-900">{fact.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Activities / Pillars Section */}
+      <section id="activities" className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-200">
         <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 mb-2 border border-amber-500/20">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>আমাদের লক্ষ্য ও উদ্যোগ</span>
+          </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            জরিপের মূল বিষয়সমূহ
+            প্রগতি ২১-এর মূল কার্যক্রমসমূহ
           </h2>
           <p className="mt-2 text-slate-600 text-sm sm:text-base">
-            সবার মতামতের ভিত্তিতেই অনুষ্ঠানের সময়সূচি, ভেন্যু ও আয়োজন চূড়ান্ত করা হবে।
+            বন্ধুত্বের পাশাপাশি সামাজিক দায়বদ্ধতা ও সম্মিলিত উন্নয়নে আমাদের নিয়মিত আয়োজন
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {highlights.map((item) => (
+          {activities.map((item) => (
             <div
               key={item.title}
               className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between shadow-sm hover:border-amber-400 transition-colors"
@@ -209,24 +284,32 @@ export default function HomePage() {
         <PhotoGallery />
       </section>
 
-      {/* Survey Call to Action */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full text-center">
+      {/* Stay Connected / Contact Section */}
+      <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full text-center">
         <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-12 shadow-sm">
           <Heart className="w-10 h-10 text-rose-500 fill-rose-500 mx-auto mb-4" />
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            আপনার মতামত আমাদের জন্য অপরিহার্য
+            প্রগতি ২১ পরিবারের সাথে যুক্ত থাকুন
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            মাত্র ২ মিনিট সময় দিয়ে সার্ভেটি পূরণ করুন। আপনার প্রতিটি মতামত পুনর্মিলনীকে সফল ও স্মরণীয় করতে সাহায্য করবে।
+            ব্যাচের যেকোনো সামাজিক উদ্যোগ, পুনর্মিলনী কিংবা জরুরি তথ্যের জন্য আমাদের অফিসিয়াল ইমেইলে যোগাযোগ করুন অথবা প্রিয় বন্ধুদের সাথে নিয়মিত খোঁজখবর রাখুন।
           </p>
 
-          <div className="mt-6 flex justify-center">
-            <Link
-              href="/survey"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg font-semibold text-base text-slate-950 bg-amber-500 hover:bg-amber-600 transition-colors shadow-sm"
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="mailto:admin@progoti21.org"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-semibold text-sm sm:text-base text-slate-950 bg-amber-500 hover:bg-amber-600 transition-colors shadow-sm"
             >
-              <span>সার্ভে শুরু করুন</span>
-              <ArrowRight className="w-4 h-4" />
+              <Mail className="w-4 h-4" />
+              <span>admin@progoti21.org</span>
+            </a>
+
+            <Link
+              href="#gallery"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg font-medium text-sm sm:text-base text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors"
+            >
+              <MapPin className="w-4 h-4 text-amber-600" />
+              <span>আমাদের প্রিয় ক্যাম্পাস</span>
             </Link>
           </div>
         </div>

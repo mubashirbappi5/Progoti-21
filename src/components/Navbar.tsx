@@ -3,11 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ClipboardEdit, ShieldCheck, Image as ImageIcon } from "lucide-react";
+import { Image as ImageIcon, Users, Sparkles, Mail } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const isAdmin = pathname.startsWith("/admin");
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md transition-colors shadow-sm">
@@ -26,8 +25,8 @@ export default function Navbar() {
               priority
             />
           </div>
-          
-          {/* Brand text - Hidden on mobile as requested to prevent button wrap */}
+
+          {/* Brand text - Hidden on mobile to prevent wrapping */}
           <div className="hidden sm:flex flex-col">
             <span className="font-bold text-xl sm:text-2xl tracking-wide text-slate-900 group-hover:text-amber-600 transition-colors flex items-center gap-1.5">
               প্রগতি <span className="text-amber-500">২১</span>
@@ -39,11 +38,11 @@ export default function Navbar() {
         </Link>
 
         {/* Navigation Links */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <nav className="flex items-center gap-1 sm:gap-2">
             <Link
               href="/"
-              className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
                 pathname === "/"
                   ? "text-amber-700 bg-amber-500/10 border border-amber-500/20 font-semibold"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
@@ -53,36 +52,36 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/#gallery"
-              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors"
+              href="/#about"
+              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors"
             >
-              <ImageIcon className="w-4 h-4 text-amber-500 shrink-0" />
+              <Users className="hidden md:block w-4 h-4 text-amber-500 shrink-0" />
+              <span>পরিচিতি</span>
+            </Link>
+
+            <Link
+              href="/#activities"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors"
+            >
+              <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+              <span>কার্যক্রম</span>
+            </Link>
+
+            <Link
+              href="/#gallery"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-800 border border-amber-500/30 hover:bg-amber-500/25 whitespace-nowrap shrink-0 transition-all"
+            >
+              <ImageIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600 shrink-0" />
               <span>স্মৃতি অ্যালবাম</span>
             </Link>
 
             <Link
-              href="/survey"
-              className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
-                pathname.startsWith("/survey")
-                  ? "bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm"
-                  : "bg-amber-500/15 text-amber-700 border border-amber-500/30 hover:bg-amber-500/25"
-              }`}
+              href="/#contact"
+              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap shrink-0 transition-colors"
+              title="যোগাযোগ"
             >
-              <ClipboardEdit className="w-4 h-4 shrink-0" />
-              <span className="whitespace-nowrap">মতামত দিন</span>
-            </Link>
-
-            <Link
-              href="/admin/dashboard"
-              className={`flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                isAdmin
-                  ? "text-amber-700 bg-amber-500/10 border border-amber-500/30 font-semibold"
-                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
-              }`}
-              title="অ্যাডমিন প্যানেল"
-            >
-              <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
-              <span className="hidden sm:inline">অ্যাডমিন</span>
+              <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
+              <span className="hidden md:inline">যোগাযোগ</span>
             </Link>
           </nav>
         </div>

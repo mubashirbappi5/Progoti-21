@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Shield, ArrowUpRight } from "lucide-react";
+import { Heart, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -20,23 +20,29 @@ export default function Footer() {
               প্রগতি <span className="text-amber-500">২১</span>
             </span>
             <span className="text-xs bg-amber-500/10 text-amber-700 px-2.5 py-0.5 rounded-full border border-amber-500/20 font-medium">
-              পুনর্মিলনী ২০২৭
+              এসএসসি ব্যাচ ২০২১
             </span>
           </div>
           <p className="text-xs text-amber-800 font-medium mb-1">
-            শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন (স্থাপিত ২০০৫) • এসএসসি ব্যাচ ২০২১
+            শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন (স্থাপিত ২০০৫)
           </p>
           <p className="text-xs text-slate-500 max-w-sm leading-relaxed">
-            বন্ধুদের বন্ধন, স্মৃতির মিলনমেলা এবং একটি অবিস্মরণীয় পুনর্মিলনী গড়ে তোলার সম্মিলিত প্রয়াস।
+            একতা, বন্ধুত্ব, পারস্পরিক সহযোগিতা এবং প্রগতির পথে একসাথে এগিয়ে চলার সম্মিলিত প্রয়াস।
           </p>
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-slate-600 font-medium">
+        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs text-slate-600 font-medium">
           <Link
-            href="/survey"
+            href="/#about"
             className="hover:text-amber-600 transition-colors flex items-center gap-1"
           >
-            সার্ভেতে অংশ নিন <ArrowUpRight className="w-3.5 h-3.5" />
+            আমাদের পরিচয়
+          </Link>
+          <Link
+            href="/#activities"
+            className="hover:text-amber-600 transition-colors flex items-center gap-1"
+          >
+            কার্যক্রম
           </Link>
           <Link
             href="/#gallery"
@@ -45,19 +51,19 @@ export default function Footer() {
             ফটো গ্যালারি
           </Link>
           <Link
-            href="/admin/login"
+            href="/#contact"
             className="hover:text-amber-600 transition-colors flex items-center gap-1"
           >
-            <Shield className="w-3.5 h-3.5 text-amber-500" /> কমিটি লগইন
+            যোগাযোগ <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         <div className="text-center md:text-right text-xs text-slate-500">
           <p className="flex items-center justify-center md:justify-end gap-1 font-medium text-slate-700">
-            আন্তরিক ভালোবাসায় <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline" /> প্রগতি ২১ পুনর্মিলনী কমিটি
+            আন্তরিক ভালোবাসায় <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline" /> প্রগতি ২১ পরিবার
           </p>
           <p className="text-[11px] text-slate-400 mt-1">
-            © ২০২৭ প্রগতি ২১। সর্বস্বত্ব সংরক্ষিত।
+            © ২০২৬-২০২৭ প্রগতি ২১। সর্বস্বত্ব সংরক্ষিত।
           </p>
           <p className="text-xs text-slate-600 mt-1.5 font-medium">
             Developed by{" "}

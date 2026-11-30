@@ -15,6 +15,7 @@ export const SITE_COPY = {
       home: "হোম",
       about: "পরিচিতি",
       activities: "কার্যক্রম",
+      leadership: "নেতৃত্ব",
       gallery: "স্মৃতি অ্যালবাম",
       contact: "যোগাযোগ",
       menuOpen: "মেনু খুলুন",
@@ -252,6 +253,76 @@ export const SITE_COPY = {
       sentDesc: "আপনার ইমেইল ক্লায়েন্টে বার্তাটি খোলা হয়েছে অথবা আপনি সরাসরি admin@progoti21.org ঠিকানায় ইমেইল করতে পারেন।",
       sendAnother: "নতুন বার্তা লিখুন",
     },
+    leadership: {
+      badge: "নেতৃত্ব ও প্যানেল",
+      title: "প্রগতি ২১ কার্যকরী ও উপদেষ্টা প্যানেল",
+      subtitle:
+        "প্রগতি ২১ সংগঠনকে সুশৃঙ্খলভাবে পরিচালনা ও এগিয়ে নিতে আমাদের ব্যাচের নিবেদিতপ্রাণ সমন্বয়ক এবং উপদেষ্টামণ্ডলী।",
+      termBadge: "প্যানেল মেয়াদকাল: ৩ বছর (২০২৬ – ২০২৯)",
+      termNote: "উভয় প্যানেল আগামী ৩ বছরের জন্য নির্বাচিত ও দায়িত্বপ্রাপ্ত",
+      tabCoordinator: "সমন্বয়ক প্যানেল",
+      tabAdvisor: "উপদেষ্টা প্যানেল",
+      coordinatorDesc:
+        "দৈনন্দিন কার্যক্রম, অনুষ্ঠান আয়োজন, যোগাযোগ ও সামাজিক উদ্যোগ বাস্তবায়নে নেতৃত্বদানকারী সমন্বয়ক প্যানেল।",
+      advisorDesc:
+        "দূরদর্শী দিকনির্দেশনা, নৈতিক পরামর্শ ও সংগঠনের দীর্ঘমেয়াদী উন্নয়নে নিবেদিত উপদেষ্টা প্যানেল।",
+      panelTagCoordinator: "সমন্বয়ক প্যানেল • ৩ বছর মেয়াদী",
+      panelTagAdvisor: "উপদেষ্টা প্যানেল • ৩ বছর মেয়াদী",
+      coordinators: [
+        {
+          name: "তানভীর আহমেদ",
+          role: "প্রধান সমন্বয়ক",
+          photo: "/images/members/avatar-1.svg",
+        },
+        {
+          name: "মুবাশির বাপ্পী",
+          role: "যুগ্ম সমন্বয়ক ও আইটি লিড",
+          photo: "/images/members/avatar-4.svg",
+        },
+        {
+          name: "সাদমান সাকিব",
+          role: "অর্থ ও হিসাব সমন্বয়ক",
+          photo: "/images/members/avatar-3.svg",
+        },
+        {
+          name: "নুসরাত জাহান",
+          role: "সাংস্কৃতিক ও অনুষ্ঠান সমন্বয়ক",
+          photo: "/images/members/avatar-2.svg",
+        },
+        {
+          name: "রাফিউল ইসলাম",
+          role: "সমাজকল্যাণ ও রক্তদান সমন্বয়ক",
+          photo: "/images/members/avatar-1.svg",
+        },
+        {
+          name: "ফারহানা আক্তার",
+          role: "মিডিয়া ও প্রচার সমন্বয়ক",
+          photo: "/images/members/avatar-3.svg",
+        },
+      ],
+      advisors: [
+        {
+          name: "মাহমুদুল হাসান",
+          role: "প্রধান উপদেষ্টা",
+          photo: "/images/members/avatar-2.svg",
+        },
+        {
+          name: "আরিফুল করিম",
+          role: "জ্যেষ্ঠ উপদেষ্টা",
+          photo: "/images/members/avatar-1.svg",
+        },
+        {
+          name: "তাসনিম তাবাসসুম",
+          role: "শিক্ষা ও ক্যারিয়ার উপদেষ্টা",
+          photo: "/images/members/avatar-4.svg",
+        },
+        {
+          name: "নাফিস ইকবাল",
+          role: "কৌশলগত ও সামাজিক উপদেষ্টা",
+          photo: "/images/members/avatar-3.svg",
+        },
+      ],
+    },
   },
   en: {
     brand: {
@@ -267,6 +338,7 @@ export const SITE_COPY = {
       home: "Home",
       about: "About",
       activities: "Activities",
+      leadership: "Leadership",
       gallery: "Gallery",
       contact: "Contact",
       menuOpen: "Open menu",
@@ -515,6 +587,76 @@ export const SITE_COPY = {
       sentTitle: "Thank you! Your message is ready",
       sentDesc: "Your email client has been opened, or you can email us directly at admin@progoti21.org.",
       sendAnother: "Write Another Message",
+    },
+    leadership: {
+      badge: "Leadership & Panels",
+      title: "Progoti 21 Executive & Advisory Panels",
+      subtitle:
+        "Dedicated batch coordinators and advisors guiding Progoti 21's initiatives, unity, and community impact.",
+      termBadge: "Panel Term Duration: 3 Years (2026 – 2029)",
+      termNote: "Both panels serve a dedicated 3-year leadership term",
+      tabCoordinator: "Coordinator Panel",
+      tabAdvisor: "Advisor Panel",
+      coordinatorDesc:
+        "Leading day-to-day operations, event organization, batch communication, and social initiatives.",
+      advisorDesc:
+        "Providing strategic guidance, mentorship, and long-term vision for the Progoti 21 organization.",
+      panelTagCoordinator: "Coordinator Panel • 3-Year Term",
+      panelTagAdvisor: "Advisor Panel • 3-Year Term",
+      coordinators: [
+        {
+          name: "Tanvir Ahmed",
+          role: "Chief Coordinator",
+          photo: "/images/members/avatar-1.svg",
+        },
+        {
+          name: "Mubashir Bappi",
+          role: "Joint Coordinator & IT Lead",
+          photo: "/images/members/avatar-4.svg",
+        },
+        {
+          name: "Sadman Sakib",
+          role: "Finance Coordinator",
+          photo: "/images/members/avatar-3.svg",
+        },
+        {
+          name: "Nusrat Jahan",
+          role: "Cultural & Event Coordinator",
+          photo: "/images/members/avatar-2.svg",
+        },
+        {
+          name: "Rafiul Islam",
+          role: "Social Welfare & Blood Drive Coordinator",
+          photo: "/images/members/avatar-1.svg",
+        },
+        {
+          name: "Farhana Akter",
+          role: "Media & Communications Coordinator",
+          photo: "/images/members/avatar-3.svg",
+        },
+      ],
+      advisors: [
+        {
+          name: "Mahmudul Hasan",
+          role: "Chief Advisor",
+          photo: "/images/members/avatar-2.svg",
+        },
+        {
+          name: "Ariful Karim",
+          role: "Senior Advisor",
+          photo: "/images/members/avatar-1.svg",
+        },
+        {
+          name: "Tasnim Tabassum",
+          role: "Education & Career Advisor",
+          photo: "/images/members/avatar-4.svg",
+        },
+        {
+          name: "Nafis Iqbal",
+          role: "Strategic & Social Advisor",
+          photo: "/images/members/avatar-3.svg",
+        },
+      ],
     },
   },
 } as const;

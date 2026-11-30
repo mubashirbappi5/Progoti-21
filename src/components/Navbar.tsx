@@ -8,6 +8,7 @@ import {
   Home,
   Users,
   Sparkles,
+  Award,
   Image as ImageIcon,
   Mail,
   Menu,
@@ -27,6 +28,7 @@ export default function Navbar() {
     { href: "/", label: t.nav.home, icon: Home },
     { href: "/about", label: t.nav.about, icon: Users },
     { href: "/activities", label: t.nav.activities, icon: Sparkles },
+    { href: "/leadership", label: t.nav.leadership, icon: Award },
     { href: "/gallery", label: t.nav.gallery, icon: ImageIcon },
     { href: "/contact", label: t.nav.contact, icon: Mail },
   ];

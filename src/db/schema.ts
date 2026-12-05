@@ -1,5 +1,14 @@
-import { pgTable, uuid, varchar, text, date, timestamp, jsonb } from "drizzle-orm/pg-core";
-import { sql } from "drizzle-orm";
+import {
+  pgTable,
+  uuid,
+  varchar,
+  text,
+  date,
+  timestamp,
+  jsonb,
+  integer,
+  boolean,
+} from "drizzle-orm/pg-core";
 
 export const reunionSubmissions = pgTable("reunion_submissions", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -19,6 +28,27 @@ export const reunionSubmissions = pgTable("reunion_submissions", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+export const reunionRegistrations = pgTable("reunion_registrations", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  registrationCode: varchar("registration_code", { length: 32 }).notNull().unique(),
+  fullName: varchar("full_name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  mobileNumber: varchar("mobile_number", { length: 32 }).notNull().unique(),
+  tshirtSize: varchar("tshirt_size", { length: 16 }).notNull(),
+  photoDataUrl: text("photo_data_url").notNull(),
+  paymentProvider: varchar("payment_provider", { length: 32 }).notNull(),
+  paymentAmount: integer("payment_amount").default(500).notNull(),
+  transactionId: varchar("transaction_id", { length: 100 }).notNull().unique(),
+  senderNumber: varchar("sender_number", { length: 32 }).notNull(),
+  status: varchar("status", { length: 24 }).default("pending").notNull(),
+  emailSent: boolean("email_sent").default(false).notNull(),
+  approvedAt: timestamp("approved_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export type ReunionSubmission = typeof reunionSubmissions.$inferSelect;
 export type NewReunionSubmission = typeof reunionSubmissions.$inferInsert;
 
+export type ReunionRegistration = typeof reunionRegistrations.$inferSelect;
+export type NewReunionRegistration = typeof reunionRegistrations.$inferInsert;

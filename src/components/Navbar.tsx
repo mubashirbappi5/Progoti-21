@@ -11,6 +11,7 @@ import {
   Award,
   Image as ImageIcon,
   Mail,
+  Ticket,
   Menu,
   X,
   Globe,
@@ -30,6 +31,7 @@ export default function Navbar() {
     { href: "/activities", label: t.nav.activities, icon: Sparkles },
     { href: "/leadership", label: t.nav.leadership, icon: Award },
     { href: "/gallery", label: t.nav.gallery, icon: ImageIcon },
+    { href: "/reunion", label: t.nav.reunion, icon: Ticket },
     { href: "/contact", label: t.nav.contact, icon: Mail },
   ];
 

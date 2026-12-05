@@ -55,6 +55,12 @@ export default function Footer() {
           <Link href="/gallery" className="hover:text-amber-600 transition-colors">
             {t.nav.gallery}
           </Link>
+          <Link href="/reunion" className="hover:text-amber-600 transition-colors font-bold text-amber-700">
+            {t.nav.reunion}
+          </Link>
+          <Link href="/admin/reunion" className="hover:text-amber-600 transition-colors">
+            Admin
+          </Link>
           <Link
             href="/contact"
             className="hover:text-amber-600 transition-colors flex items-center gap-1"

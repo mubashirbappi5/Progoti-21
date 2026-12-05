@@ -19,6 +19,11 @@ import {
   Sparkles,
   QrCode,
   ArrowRight,
+  Gift,
+  UtensilsCrossed,
+  Coffee,
+  Trophy,
+  Music,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -241,6 +246,114 @@ export default function ReunionRegistrationPage() {
               {isBn ? "স্ট্যাটাস ও আমন্ত্রণপত্র" : "Status & Invitation Card"}
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* What's Included in Reunion 2027 */}
+      <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full border-b border-slate-200/80">
+        <div className="text-center mb-8">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 border border-amber-500/20 mb-2">
+            <Gift className="w-3.5 h-3.5 text-amber-600" />
+            <span>
+              {isBn
+                ? "আয়োজনের বিশেষ আকর্ষণ"
+                : "Reunion Highlights & Attractions"}
+            </span>
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            {isBn
+              ? "আমাদের পুনর্মিলনীতে যা যা থাকছে"
+              : "What's Included in Reunion 2027"}
+          </h2>
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
+            {isBn
+              ? `মাত্র ৳${REUNION_FEE} রেজিস্ট্রেশন ফিতেই উপভোগ করুন সারাদিনের জমজমাট আয়োজন, খাবার ও স্পেশাল গিফট।`
+              : `Enjoy a full day of celebration, delicious food, games, and exclusive batch gifts for just ৳${REUNION_FEE} BDT.`}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            {
+              icon: Gift,
+              badge: isBn ? "স্পেশাল স্মারক" : "Exclusive Gift",
+              title: isBn ? "কাস্টমাইজড গিফট বক্স" : "Customized Gift Box",
+              desc: isBn
+                ? "প্রগতি ২১-এর অফিসিয়াল লোগো ও ব্যাচ থিমযুক্ত প্রিমিয়াম গিফট বক্স (আপনার পছন্দের সাইজের ব্যাচ টি-শার্ট ও স্মারকসহ)।"
+                : "Exclusive Progoti 21 themed gift box featuring your custom-sized batch T-shirt and memorable keepsakes.",
+            },
+            {
+              icon: UtensilsCrossed,
+              badge: isBn ? "দুপুরের ভোজ" : "Main Feast",
+              title: isBn ? "দুপুরের বিশেষ খাবার (Lunch)" : "Grand Reunion Lunch",
+              desc: isBn
+                ? "সকল বন্ধুদের সাথে একসাথে বসে সুস্বাদু ও মানসম্মত দুপুরের রাজকীয় মধ্যাহ্নভোজ ও পানীয়।"
+                : "A delicious, well-curated grand lunch feast enjoyed together with all batchmates.",
+            },
+            {
+              icon: Coffee,
+              badge: isBn ? "বিকালের আড্ডা" : "Tea & Adda",
+              title: isBn ? "সন্ধ্যার নাস্তা (Evening Snacks)" : "Evening Snacks & Tea",
+              desc: isBn
+                ? "গল্প আর আড্ডার ফাঁকে বিকাল ও সন্ধ্যায় গরম চা-কফি এবং মুখরোচক সন্ধ্যার নাস্তার আয়োজন।"
+                : "Warm tea, coffee, and savory evening snacks to keep the conversations and laughter flowing.",
+            },
+            {
+              icon: Trophy,
+              badge: isBn ? "আকর্ষণীয় পুরস্কার" : "Exciting Prizes",
+              title: isBn
+                ? "ফান গেমস ও র‍্যাফেল ড্র"
+                : "Fun, Games & Raffle Draw",
+              desc: isBn
+                ? "বন্ধুদের নিয়ে মজার সব খেলাধুলা, কুইজ প্রতিযোগিতা এবং মেগা র‍্যাফেল ড্র-তে থাকছে দারুণ সব পুরস্কার!"
+                : "Engaging group games, fun competitions, and an exciting mega Raffle Draw with amazing prizes!",
+            },
+            {
+              icon: Music,
+              badge: isBn ? "সাংস্কৃতিক পর্ব" : "Live Vibes",
+              title: isBn
+                ? "সাংস্কৃতিক অনুষ্ঠান ও আড্ডা"
+                : "Cultural Program & Music",
+              desc: isBn
+                ? "বন্ধুদের পরিবেশনায় প্রাণবন্ত গান, আবৃত্তি, স্মৃতিচারণ এবং পুরোনো স্কুল জীবনের গল্পে ফিরে যাওয়া।"
+                : "Live music, batchmate performances, storytelling, and reliving our golden school memories.",
+            },
+            {
+              icon: Camera,
+              badge: isBn ? "ফটো সেশন" : "Memories",
+              title: isBn
+                ? "ফটো বুথ ও গ্রুপ ফটোগ্রাফি"
+                : "Photo Booth & Group Shots",
+              desc: isBn
+                ? "সাজানো ফটো বুথ ও প্রফেশনাল ফটোগ্রাফির মাধ্যমে দিনটির প্রতিটি আনন্দঘন মুহূর্ত ফ্রেমবন্দি করা।"
+                : "Dedicated photo booth and professional group photography to capture every unforgettable smile.",
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 

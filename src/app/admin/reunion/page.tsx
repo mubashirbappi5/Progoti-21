@@ -7,7 +7,6 @@ import Link from "next/link";
 import {
   CheckCircle2,
   XCircle,
-  Clock,
   Search,
   RefreshCw,
   LogOut,
@@ -17,6 +16,8 @@ import {
   Shirt,
   Loader2,
   School,
+  Ticket,
+  Award,
 } from "lucide-react";
 
 export default function AdminReunionPage() {
@@ -169,7 +170,23 @@ export default function AdminReunionPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/reunion"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold shadow-sm"
+          >
+            <Ticket className="w-3.5 h-3.5" />
+            <span>পুনর্মিলনী পেমেন্ট</span>
+          </Link>
+
+          <Link
+            href="/admin/leadership"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200"
+          >
+            <Award className="w-3.5 h-3.5 text-amber-600" />
+            <span>নেতৃত্ব ও পদবি</span>
+          </Link>
+
           <button
             type="button"
             onClick={fetchRegistrations}

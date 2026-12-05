@@ -47,8 +47,21 @@ export const reunionRegistrations = pgTable("reunion_registrations", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+export const leadershipMembers = pgTable("leadership_members", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  designation: varchar("designation", { length: 255 }).notNull(),
+  panel: varchar("panel", { length: 32 }).notNull(), // "coordinator" | "advisor"
+  level: integer("level").default(2).notNull(), // 1 = Root, 2 = Mid, 3 = Members
+  sortOrder: integer("sort_order").default(0).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export type ReunionSubmission = typeof reunionSubmissions.$inferSelect;
 export type NewReunionSubmission = typeof reunionSubmissions.$inferInsert;
 
 export type ReunionRegistration = typeof reunionRegistrations.$inferSelect;
 export type NewReunionRegistration = typeof reunionRegistrations.$inferInsert;
+
+export type LeadershipMember = typeof leadershipMembers.$inferSelect;
+export type NewLeadershipMember = typeof leadershipMembers.$inferInsert;

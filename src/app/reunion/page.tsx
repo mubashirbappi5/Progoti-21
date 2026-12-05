@@ -217,8 +217,8 @@ export default function ReunionRegistrationPage() {
           </h1>
           <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
             {isBn
-              ? `রেজিস্ট্রেশন ফি ৳${REUNION_FEE}। প্রথমে পেমেন্ট সম্পন্ন করে ট্রানজেকশন নম্বরসহ ফর্মটি জমা দিন। অ্যাডমিন যাচাইয়ের পর ইমেইলে আপনার QR কোডসহ আমন্ত্রণপত্র পাঠানো হবে।`
-              : `Registration fee is ৳${REUNION_FEE} BDT. Complete your payment first, select your provider, and submit your Transaction ID. Once verified by admin, your QR-coded Invitation Card will be emailed to you.`}
+              ? "প্রথমে পেমেন্ট সম্পন্ন করে ট্রানজেকশন নম্বরসহ ফর্মটি জমা দিন। অ্যাডমিন যাচাইয়ের পর ইমেইলে আপনার QR কোডসহ আমন্ত্রণপত্র পাঠানো হবে।"
+              : "Complete your payment first, select your provider, and submit your Transaction ID. Once verified by admin, your QR-coded Invitation Card will be emailed to you."}
           </p>
 
           {/* 2 Tabs */}
@@ -267,8 +267,8 @@ export default function ReunionRegistrationPage() {
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
             {isBn
-              ? `মাত্র ৳${REUNION_FEE} রেজিস্ট্রেশন ফিতেই উপভোগ করুন সারাদিনের জমজমাট আয়োজন, খাবার ও স্পেশাল গিফট।`
-              : `Enjoy a full day of celebration, delicious food, games, and exclusive batch gifts for just ৳${REUNION_FEE} BDT.`}
+              ? "সারাদিনের জমজমাট আয়োজন, খাবার, খেলাধুলা ও স্পেশাল গিফট বক্সের এক অনন্য মিলনমেলা।"
+              : "Enjoy a full day of celebration, delicious food, fun games, and exclusive batch gifts."}
           </p>
         </div>
 

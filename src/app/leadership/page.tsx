@@ -1,10 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { Award, ShieldCheck, Users, CalendarClock } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Award, ShieldCheck, Users, CalendarClock, Loader2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getCopy } from "@/lib/i18n";
+
+interface LeadershipMember {
+  id: string;
+  name: string;
+  designation: string;
+  panel: "coordinator" | "advisor";
+  level: number;
+  sortOrder: number;
+}
+
+function TreeNodeCard({
+  name,
+  designation,
+  isRoot = false,
+}: {
+  name: string;
+  designation: string;
+  isRoot?: boolean;
+}) {
+  return (
+    <div
+      className={`bg-white border rounded-2xl px-6 py-4 text-center shadow-sm hover:shadow-md transition-all min-w-[210px] max-w-[280px] w-full sm:w-auto ${
+        isRoot
+          ? "border-amber-400 border-t-4 border-t-amber-500 shadow-amber-500/10"
+          : "border-slate-200 border-t-4 border-t-slate-800 hover:border-amber-300"
+      }`}
+    >
+      <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+        {name}
+      </h3>
+      <p className="text-xs sm:text-sm font-semibold text-amber-700 mt-1">
+        {designation}
+      </p>
+    </div>
+  );
+}
 
 export default function LeadershipPage() {
   const { lang } = useLanguage();
@@ -12,16 +47,34 @@ export default function LeadershipPage() {
   const [activeTab, setActiveTab] = useState<"coordinator" | "advisor">(
     "coordinator"
   );
+  const [members, setMembers] = useState<LeadershipMember[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const members =
-    activeTab === "coordinator" ? l.coordinators : l.advisors;
-  const panelTag =
-    activeTab === "coordinator" ? l.panelTagCoordinator : l.panelTagAdvisor;
+  useEffect(() => {
+    fetch("/api/leadership", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.members)) {
+          setMembers(data.members);
+        }
+      })
+      .catch((err) => console.error("Failed loading leadership:", err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const panelMembers = members.filter((m) => m.panel === activeTab);
+  const level1 = panelMembers.filter((m) => m.level === 1);
+  const level2 = panelMembers.filter((m) => m.level === 2);
+  const level3 = panelMembers.filter((m) => m.level >= 3);
+
+  const coordinatorCount = members.filter((m) => m.panel === "coordinator").length;
+  const advisorCount = members.filter((m) => m.panel === "advisor").length;
+
   const panelDesc =
     activeTab === "coordinator" ? l.coordinatorDesc : l.advisorDesc;
 
   return (
-    <div className="flex flex-col bg-slate-50">
+    <div className="flex flex-col bg-slate-50 min-h-[80vh]">
       {/* Page Header */}
       <section className="bg-gradient-to-b from-white via-amber-50/30 to-white border-b border-slate-200 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-3xl mx-auto">
@@ -38,7 +91,7 @@ export default function LeadershipPage() {
             {l.subtitle}
           </p>
 
-          {/* 3-Year Tenure Highlight Pill */}
+          {/* 3-Year Tenure Pill */}
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-white border border-amber-300 shadow-sm text-xs sm:text-sm font-bold text-slate-800">
             <CalendarClock className="w-4 h-4 text-amber-600 shrink-0" />
             <span className="text-amber-800">{l.termBadge}</span>
@@ -46,10 +99,10 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      {/* Tabs + Member Cards */}
+      {/* Tabs + Structured Org Tree */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* 2-Tab Switcher */}
-        <div className="flex flex-col items-center text-center mb-10">
+        <div className="flex flex-col items-center text-center mb-12">
           <div
             role="tablist"
             aria-label={l.badge}
@@ -75,7 +128,7 @@ export default function LeadershipPage() {
                     : "bg-slate-100 text-slate-600"
                 }`}
               >
-                {l.coordinators.length}
+                {coordinatorCount}
               </span>
             </button>
 
@@ -99,7 +152,7 @@ export default function LeadershipPage() {
                     : "bg-slate-100 text-slate-600"
                 }`}
               >
-                {l.advisors.length}
+                {advisorCount}
               </span>
             </button>
           </div>
@@ -109,41 +162,82 @@ export default function LeadershipPage() {
           </p>
         </div>
 
-        {/* Member Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {members.map((member, index) => (
-            <div
-              key={`${activeTab}-${index}-${member.name}`}
-              className="group bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-amber-300 transition-all duration-300 flex flex-col items-center text-center"
-            >
-              {/* Photo Frame */}
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-amber-200 bg-slate-50 shadow-sm mb-5 group-hover:border-amber-400 transition-colors">
-                <Image
-                  src={member.photo}
-                  alt={member.name}
-                  fill
-                  className="object-cover"
-                />
+        {loading ? (
+          <div className="py-16 flex justify-center">
+            <Loader2 className="w-7 h-7 animate-spin text-amber-500" />
+          </div>
+        ) : panelMembers.length === 0 ? (
+          <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">
+            {lang === "bn"
+              ? "এই প্যানেলে এখনো কোনো সদস্য যোগ করা হয়নি।"
+              : "No members added to this panel yet."}
+          </div>
+        ) : (
+          /* Structured Org-Chart Tree */
+          <div className="flex flex-col items-center">
+            {/* LEVEL 1: Root Node(s) */}
+            {level1.length > 0 && (
+              <div className="flex flex-wrap justify-center gap-4 w-full">
+                {level1.map((m) => (
+                  <TreeNodeCard
+                    key={m.id}
+                    name={m.name}
+                    designation={m.designation}
+                    isRoot={true}
+                  />
+                ))}
               </div>
+            )}
 
-              {/* Name */}
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-amber-700 transition-colors">
-                {member.name}
-              </h2>
-
-              {/* Role Pill */}
-              <span className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-800 border border-amber-500/20">
-                {member.role}
-              </span>
-
-              {/* Panel & 3-Year Tenure Footer */}
-              <div className="mt-5 pt-4 w-full border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-500">
-                <CalendarClock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>{panelTag}</span>
+            {/* Connector from Level 1 to Level 2 */}
+            {level1.length > 0 && (level2.length > 0 || level3.length > 0) && (
+              <div className="flex flex-col items-center w-full">
+                <div className="w-0.5 h-8 bg-amber-400" />
+                {level2.length > 1 && (
+                  <div className="hidden sm:block h-0.5 bg-amber-300 w-3/4 max-w-2xl" />
+                )}
               </div>
-            </div>
-          ))}
-        </div>
+            )}
+
+            {/* LEVEL 2: Senior / Mid Nodes */}
+            {level2.length > 0 && (
+              <div className="flex flex-wrap justify-center gap-5 sm:gap-8 w-full">
+                {level2.map((m) => (
+                  <div key={m.id} className="flex flex-col items-center w-full sm:w-auto">
+                    {level1.length > 0 && (
+                      <div className="hidden sm:block w-0.5 h-5 bg-amber-300" />
+                    )}
+                    <TreeNodeCard name={m.name} designation={m.designation} />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Connector from Level 2 to Level 3 */}
+            {level3.length > 0 && (level1.length > 0 || level2.length > 0) && (
+              <div className="flex flex-col items-center w-full">
+                <div className="w-0.5 h-8 bg-slate-300" />
+                {level3.length > 1 && (
+                  <div className="hidden sm:block h-0.5 bg-slate-300 w-4/5 max-w-4xl" />
+                )}
+              </div>
+            )}
+
+            {/* LEVEL 3: Coordinator / Committee Nodes */}
+            {level3.length > 0 && (
+              <div className="flex flex-wrap justify-center gap-5 sm:gap-6 w-full">
+                {level3.map((m) => (
+                  <div key={m.id} className="flex flex-col items-center w-full sm:w-auto">
+                    {(level1.length > 0 || level2.length > 0) && (
+                      <div className="hidden sm:block w-0.5 h-5 bg-slate-300" />
+                    )}
+                    <TreeNodeCard name={m.name} designation={m.designation} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </section>
     </div>
   );

@@ -30,7 +30,7 @@ export default function ContactPage() {
     const mailBody = encodeURIComponent(
       `Name: ${name}\n\nMessage:\n${message}`
     );
-    window.location.href = `mailto:admin@progoti21.org?subject=${mailSubject}&body=${mailBody}`;
+    window.location.href = `mailto:info.progoti21@gmail.com?subject=${mailSubject}&body=${mailBody}`;
     setSent(true);
   };
 
@@ -71,7 +71,7 @@ export default function ContactPage() {
                     {c.emailLabel}
                   </p>
                   <a
-                    href="mailto:admin@progoti21.org"
+                    href="mailto:info.progoti21@gmail.com"
                     className="text-sm font-bold text-slate-900 hover:text-amber-700 transition-colors"
                   >
                     {c.emailValue}

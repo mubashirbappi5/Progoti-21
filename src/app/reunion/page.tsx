@@ -93,6 +93,9 @@ export default function ReunionRegistrationPage() {
   const [cashReceivers, setCashReceivers] = useState<
     { id: string; name: string; designation?: string; phone?: string }[]
   >([]);
+  const [participants, setParticipants] = useState<
+    { fullName: string; status: string }[]
+  >([]);
 
   useEffect(() => {
     fetch("/api/reunion/payment-numbers", { cache: "no-store" })
@@ -109,6 +112,15 @@ export default function ReunionRegistrationPage() {
       .then((d) => {
         if (d.success && Array.isArray(d.receivers)) {
           setCashReceivers(d.receivers);
+        }
+      })
+      .catch(() => {});
+
+    fetch("/api/reunion/participants", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && Array.isArray(d.participants)) {
+          setParticipants(d.participants);
         }
       })
       .catch(() => {});
@@ -277,6 +289,163 @@ export default function ReunionRegistrationPage() {
           </div>
         </div>
       </section>
+
+      {/* Serial Registered Participants Marquee */}
+      {participants.length > 0 && (
+        <div className="bg-amber-50/90 border-b border-amber-200/80 py-2.5 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+            <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>
+                {isBn
+                  ? `নিবন্ধিত (${participants.length})`
+                  : `Registered (${participants.length})`}
+              </span>
+            </span>
+
+            <div className="flex-1 overflow-hidden relative">
+              <div className="animate-progoti-marquee items-center gap-3">
+                {[...participants, ...participants].map((p, idx) => {
+                  const serial = (idx % participants.length) + 1;
+                  return (
+                    <span
+                      key={`${idx}-${p.fullName}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-200 text-xs font-semibold text-slate-800 shadow-sm whitespace-nowrap"
+                    >
+                      <span className="font-mono font-bold text-amber-700">
+                        #{serial}
+                      </span>
+                      <span>{p.fullName}</span>
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Status Checker at Top when Status Tab is Active */}
+      {activeTab === "status" && (
+        <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-sm space-y-6">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                {isBn
+                  ? "রেজিস্ট্রেশন স্ট্যাটাস ও আমন্ত্রণপত্র যাচাই"
+                  : "Check Registration Status & Invitation Card"}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                {isBn
+                  ? "আপনার মোবাইল নম্বর অথবা রেজিস্ট্রেশন কোড (P21-27-XXXX) দিয়ে স্ট্যাটাস দেখুন।"
+                  : "Enter your registered mobile number or registration code (P21-27-XXXX)."}
+              </p>
+            </div>
+
+            <form
+              onSubmit={handleStatusCheck}
+              className="flex flex-col sm:flex-row gap-3"
+            >
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                <input
+                  type="text"
+                  required
+                  value={statusQuery}
+                  onChange={(e) => setStatusQuery(e.target.value)}
+                  placeholder="017XXXXXXXX / P21-27-XXXXXX"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={checkingStatus}
+                className="px-6 py-3 rounded-xl font-bold text-sm bg-amber-500 hover:bg-amber-600 text-slate-950 transition-colors flex items-center justify-center gap-2 shrink-0"
+              >
+                {checkingStatus ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Search className="w-4 h-4" />
+                )}
+                <span>{isBn ? "খুঁজুন" : "Check"}</span>
+              </button>
+            </form>
+
+            {statusError && (
+              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm">
+                {statusError}
+              </div>
+            )}
+
+            {statusResult && (
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                  <div>
+                    <p className="text-xs text-slate-500">
+                      {statusResult.registrationCode}
+                    </p>
+                    <h3 className="text-lg font-bold text-slate-900">
+                      {statusResult.fullName}
+                    </h3>
+                  </div>
+
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      statusResult.status === "approved"
+                        ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                        : statusResult.status === "rejected"
+                        ? "bg-rose-100 text-rose-800 border border-rose-200"
+                        : "bg-amber-100 text-amber-800 border border-amber-200"
+                    }`}
+                  >
+                    {statusResult.status === "approved"
+                      ? isBn
+                        ? "✓ অনুমোদিত (Approved)"
+                        : "✓ Approved"
+                      : statusResult.status === "rejected"
+                      ? isBn
+                        ? "বাতিল (Rejected)"
+                        : "Rejected"
+                      : isBn
+                      ? "⏳ যাচাই চলছে (Pending)"
+                      : "⏳ Pending"}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <span className="text-slate-500">T-Shirt Size: </span>
+                    <span className="font-bold text-slate-900">
+                      {statusResult.tshirtSize}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Payment: </span>
+                    <span className="font-bold text-slate-900">
+                      {statusResult.paymentProvider} (৳{statusResult.paymentAmount})
+                    </span>
+                  </div>
+                </div>
+
+                {statusResult.status === "approved" && (
+                  <Link
+                    href={`/invitation/${statusResult.registrationCode}`}
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors"
+                  >
+                    <QrCode className="w-4 h-4" />
+                    <span>
+                      {isBn
+                        ? "QR কোডসহ আমন্ত্রণপত্র দেখুন ও প্রিন্ট করুন"
+                        : "View & Print QR Invitation Card"}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* What's Included in Reunion 2027 */}
       <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full border-b border-slate-200/80">
@@ -814,126 +983,6 @@ export default function ReunionRegistrationPage() {
               </form>
             )}
           </>
-        )}
-
-        {/* TAB 2: STATUS CHECKER */}
-        {activeTab === "status" && (
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-sm space-y-6">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                {isBn
-                  ? "রেজিস্ট্রেশন স্ট্যাটাস ও আমন্ত্রণপত্র যাচাই"
-                  : "Check Registration Status & Invitation Card"}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                {isBn
-                  ? "আপনার মোবাইল নম্বর অথবা রেজিস্ট্রেশন কোড (P21-27-XXXX) দিয়ে স্ট্যাটাস দেখুন।"
-                  : "Enter your registered mobile number or registration code (P21-27-XXXX)."}
-              </p>
-            </div>
-
-            <form
-              onSubmit={handleStatusCheck}
-              className="flex flex-col sm:flex-row gap-3"
-            >
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-                <input
-                  type="text"
-                  required
-                  value={statusQuery}
-                  onChange={(e) => setStatusQuery(e.target.value)}
-                  placeholder="017XXXXXXXX / P21-27-XXXXXX"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={checkingStatus}
-                className="px-6 py-3 rounded-xl font-bold text-sm bg-amber-500 hover:bg-amber-600 text-slate-950 transition-colors flex items-center justify-center gap-2 shrink-0"
-              >
-                {checkingStatus ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Search className="w-4 h-4" />
-                )}
-                <span>{isBn ? "খুঁজুন" : "Check"}</span>
-              </button>
-            </form>
-
-            {statusError && (
-              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm">
-                {statusError}
-              </div>
-            )}
-
-            {statusResult && (
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                  <div>
-                    <p className="text-xs text-slate-500">
-                      {statusResult.registrationCode}
-                    </p>
-                    <h3 className="text-lg font-bold text-slate-900">
-                      {statusResult.fullName}
-                    </h3>
-                  </div>
-
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold ${
-                      statusResult.status === "approved"
-                        ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                        : statusResult.status === "rejected"
-                        ? "bg-rose-100 text-rose-800 border border-rose-200"
-                        : "bg-amber-100 text-amber-800 border border-amber-200"
-                    }`}
-                  >
-                    {statusResult.status === "approved"
-                      ? isBn
-                        ? "✓ অনুমোদিত (Approved)"
-                        : "✓ Approved"
-                      : statusResult.status === "rejected"
-                      ? isBn
-                        ? "বাতিল (Rejected)"
-                        : "Rejected"
-                      : isBn
-                      ? "⏳ যাচাই চলছে (Pending)"
-                      : "⏳ Pending"}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div>
-                    <span className="text-slate-500">T-Shirt Size: </span>
-                    <span className="font-bold text-slate-900">
-                      {statusResult.tshirtSize}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Payment: </span>
-                    <span className="font-bold text-slate-900">
-                      {statusResult.paymentProvider} (৳{statusResult.paymentAmount})
-                    </span>
-                  </div>
-                </div>
-
-                {statusResult.status === "approved" && (
-                  <Link
-                    href={`/invitation/${statusResult.registrationCode}`}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors"
-                  >
-                    <QrCode className="w-4 h-4" />
-                    <span>
-                      {isBn
-                        ? "QR কোডসহ আমন্ত্রণপত্র দেখুন ও প্রিন্ট করুন"
-                        : "View & Print QR Invitation Card"}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                )}
-              </div>
-            )}
-          </div>
         )}
       </section>
     </div>

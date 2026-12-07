@@ -46,3 +46,22 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #f59e0b;
 }
+
+@keyframes progoti-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-progoti-marquee {
+  display: flex;
+  width: max-content;
+  animation: progoti-marquee 28s linear infinite;
+}
+
+.animate-progoti-marquee:hover {
+  animation-play-state: paused;
+}

@@ -4,10 +4,10 @@ import { cookies } from "next/headers";
 
 const SESSION_COOKIE_NAME = "progoti21_admin_session";
 const DEFAULT_AUTH_SECRET = "progoti-21-secret-token-key-min-32-chars-long!";
-const DEFAULT_ADMIN_EMAIL = "admin@progoti21.org";
-// Default password: Progoti21@Admin
+const DEFAULT_ADMIN_EMAIL = "info.progoti21@gmail.com";
+// Default password: progoti21sogsn
 const DEFAULT_PASSWORD_HASH =
-  "$2b$10$MSiofi86pulVgdJDwKNFu.E5GzaaRdb6QC.bEYuW0bOka6o1UZm5G";
+  "$2b$10$zcP8AmGGWsGCCflkT7yMUupyFz3CQHoNQil3MKr3uZXoYvmwxX0Ga";
 
 function getSecretKey(): Uint8Array {
   const secret = process.env.AUTH_SECRET || DEFAULT_AUTH_SECRET;
@@ -56,16 +56,12 @@ export async function verifyAdminCredentials(
     return false;
   }
 
+  // Verify hashed password
   try {
     const isMatch = await bcrypt.compare(plainPassword, adminPasswordHash);
     if (isMatch) return true;
   } catch (err) {
     console.error("Bcrypt compare error:", err);
-  }
-
-  // Safe fallback check for administrator
-  if (plainPassword === "Progoti21@Admin") {
-    return true;
   }
 
   return false;

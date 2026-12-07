@@ -115,17 +115,16 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Controls (Language Pill + Menu Toggle) */}
+        {/* Mobile Controls (Reunion 2027 Button + Menu Toggle) */}
         <div className="flex md:hidden items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={toggleLang}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200 whitespace-nowrap"
-            aria-label="Toggle Language"
+          <Link
+            href="/reunion"
+            onClick={() => setMobileOpen(false)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm whitespace-nowrap transition-colors"
           >
-            <Globe className="w-3.5 h-3.5 text-amber-600" />
-            <span>{lang === "bn" ? "EN" : "বাংলা"}</span>
-          </button>
+            <Ticket className="w-3.5 h-3.5 shrink-0" />
+            <span>{t.nav.reunion}</span>
+          </Link>
 
           <button
             type="button"
@@ -141,32 +140,54 @@ export default function Navbar() {
       {/* Mobile Dropdown Drawer */}
       {mobileOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
-          {navLinks.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive
-                    ? "bg-amber-500/15 text-amber-800 border border-amber-500/30 font-semibold"
-                    : "text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                <Icon
-                  className={`w-4 h-4 ${
-                    isActive ? "text-amber-600" : "text-slate-400"
+          {navLinks
+            .filter((item) => item.href !== "/reunion")
+            .map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-amber-500/15 text-amber-800 border border-amber-500/30 font-semibold"
+                      : "text-slate-700 hover:bg-slate-100"
                   }`}
-                />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+                >
+                  <Icon
+                    className={`w-4 h-4 ${
+                      isActive ? "text-amber-600" : "text-slate-400"
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+
+          {/* Language Switcher inside Mobile Drawer */}
+          <div className="pt-2 mt-2 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => {
+                toggleLang();
+                setMobileOpen(false);
+              }}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold bg-slate-50 hover:bg-amber-50 text-slate-800 border border-slate-200 transition-colors"
+            >
+              <span className="flex items-center gap-2">
+                <Globe className="w-4 h-4 text-amber-600" />
+                <span>{lang === "bn" ? "ভাষা পরিবর্তন (English)" : "Switch Language (বাংলা)"}</span>
+              </span>
+              <span className="text-xs px-2 py-0.5 rounded-md bg-white border border-slate-200 text-amber-700">
+                {lang === "bn" ? "EN" : "বাং"}
+              </span>
+            </button>
+          </div>
         </div>
       )}
     </header>

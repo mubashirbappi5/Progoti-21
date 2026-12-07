@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Award, ShieldCheck, Users, CalendarClock, Loader2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getCopy } from "@/lib/i18n";
+import TermCountdown from "@/components/TermCountdown";
 
 interface LeadershipMember {
   id: string;
@@ -96,6 +97,9 @@ export default function LeadershipPage() {
             <CalendarClock className="w-4 h-4 text-amber-600 shrink-0" />
             <span className="text-amber-800">{l.termBadge}</span>
           </div>
+
+          {/* Live 3-Year Countdown (24 Aug 2026 - 24 Aug 2029) */}
+          <TermCountdown />
         </div>
       </section>
 

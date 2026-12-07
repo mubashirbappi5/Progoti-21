@@ -4,8 +4,8 @@ import React, { useEffect, useState } from "react";
 import { Clock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const TERM_START = new Date("2026-08-24T00:00:00+06:00").getTime();
-const TERM_END = new Date("2029-08-24T00:00:00+06:00").getTime();
+const TERM_START = new Date("2024-08-24T00:00:00+06:00").getTime();
+const TERM_END = new Date("2027-08-24T00:00:00+06:00").getTime();
 
 function toBanglaDigits(num: number | string): string {
   const map: Record<string, string> = {

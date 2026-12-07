@@ -259,7 +259,7 @@ export const SITE_COPY = {
       title: "প্রগতি ২১ কার্যকরী ও উপদেষ্টা প্যানেল",
       subtitle:
         "প্রগতি ২১ সংগঠনকে সুশৃঙ্খলভাবে পরিচালনা ও এগিয়ে নিতে আমাদের ব্যাচের নিবেদিতপ্রাণ সমন্বয়ক এবং উপদেষ্টামণ্ডলী।",
-      termBadge: "প্যানেল মেয়াদকাল: ৩ বছর (২৪ আগস্ট ২০২৬ – ২৪ আগস্ট ২০২৯)",
+      termBadge: "প্যানেল মেয়াদকাল: ৩ বছর (২৪ আগস্ট ২০২৪ – ২৪ আগস্ট ২০২৭)",
       termNote: "উভয় প্যানেল আগামী ৩ বছরের জন্য নির্বাচিত ও দায়িত্বপ্রাপ্ত",
       tabCoordinator: "সমন্বয়ক প্যানেল",
       tabAdvisor: "উপদেষ্টা প্যানেল",
@@ -595,7 +595,7 @@ export const SITE_COPY = {
       title: "Progoti 21 Executive & Advisory Panels",
       subtitle:
         "Dedicated batch coordinators and advisors guiding Progoti 21's initiatives, unity, and community impact.",
-      termBadge: "Panel Term: 3 Years (24 Aug 2026 – 24 Aug 2029)",
+      termBadge: "Panel Term: 3 Years (24 Aug 2024 – 24 Aug 2027)",
       termNote: "Both panels serve a dedicated 3-year leadership term",
       tabCoordinator: "Coordinator Panel",
       tabAdvisor: "Advisor Panel",

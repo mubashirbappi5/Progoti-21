@@ -13,6 +13,7 @@ import {
   Heart,
 } from "lucide-react";
 import PhotoGallery from "@/components/PhotoGallery";
+import ReunionPopup from "@/components/ReunionPopup";
 import { useLanguage } from "@/context/LanguageContext";
 import { getCopy } from "@/lib/i18n";
 
@@ -38,6 +39,7 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col bg-slate-50">
+      <ReunionPopup />
       {/* Split Editorial Hero Section */}
       <section className="relative overflow-hidden bg-white border-b border-slate-200">
         {/* Subtle Warm Dot Grid & Soft Corner Tint */}

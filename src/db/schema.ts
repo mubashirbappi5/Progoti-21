@@ -40,6 +40,7 @@ export const reunionRegistrations = pgTable("reunion_registrations", {
   paymentAmount: integer("payment_amount").default(500).notNull(),
   transactionId: varchar("transaction_id", { length: 100 }).notNull().unique(),
   senderNumber: varchar("sender_number", { length: 32 }).notNull(),
+  cashReceiver: varchar("cash_receiver", { length: 255 }),
   status: varchar("status", { length: 24 }).default("pending").notNull(),
   emailSent: boolean("email_sent").default(false).notNull(),
   approvedAt: timestamp("approved_at", { withTimezone: true }),
@@ -62,6 +63,14 @@ export const paymentSettings = pgTable("payment_settings", {
   accountNumber: varchar("account_number", { length: 64 }).notNull(),
   accountType: varchar("account_type", { length: 64 }).default("Send Money").notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const cashReceivers = pgTable("cash_receivers", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  designation: varchar("designation", { length: 255 }),
+  phone: varchar("phone", { length: 32 }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export type ReunionSubmission = typeof reunionSubmissions.$inferSelect;

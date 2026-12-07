@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { eq, or } from "drizzle-orm";
 import { getDb, schema } from "@/db";
-import { reunionRegistrationSchema } from "@/lib/reunion-validations";
+import {
+  normalizeBdPhone,
+  reunionRegistrationSchema,
+} from "@/lib/reunion-validations";
 
 function generateRegistrationCode(): string {
   const rand = crypto.randomBytes(3).toString("hex").toUpperCase();
@@ -32,6 +35,15 @@ export async function POST(req: NextRequest) {
 
     const data = parsed.data;
     const db = getDb();
+    const registrationCode = generateRegistrationCode();
+
+    const isCash = data.paymentProvider === "Cash";
+    const effectiveSender = isCash
+      ? data.mobileNumber
+      : normalizeBdPhone(data.senderNumber);
+    const effectiveTrxId = isCash
+      ? `CASH-${registrationCode}`
+      : data.transactionId.trim();
 
     // Check duplicate mobile or transaction ID
     const existing = await db
@@ -42,10 +54,12 @@ export async function POST(req: NextRequest) {
       })
       .from(schema.reunionRegistrations)
       .where(
-        or(
-          eq(schema.reunionRegistrations.mobileNumber, data.mobileNumber),
-          eq(schema.reunionRegistrations.transactionId, data.transactionId)
-        )
+        isCash
+          ? eq(schema.reunionRegistrations.mobileNumber, data.mobileNumber)
+          : or(
+              eq(schema.reunionRegistrations.mobileNumber, data.mobileNumber),
+              eq(schema.reunionRegistrations.transactionId, effectiveTrxId)
+            )
       )
       .limit(1);
 
@@ -74,8 +88,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const registrationCode = generateRegistrationCode();
-
     const [created] = await db
       .insert(schema.reunionRegistrations)
       .values({
@@ -87,8 +99,9 @@ export async function POST(req: NextRequest) {
         photoDataUrl: data.photoDataUrl,
         paymentProvider: data.paymentProvider,
         paymentAmount: 500,
-        transactionId: data.transactionId,
-        senderNumber: data.senderNumber,
+        transactionId: effectiveTrxId,
+        senderNumber: effectiveSender,
+        cashReceiver: isCash ? data.cashReceiver.trim() : null,
         status: "pending",
         emailSent: false,
       })

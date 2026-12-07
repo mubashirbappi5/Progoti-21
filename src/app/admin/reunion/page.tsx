@@ -50,6 +50,15 @@ export default function AdminReunionPage() {
     Rocket: { accountNumber: "01900-000000", accountType: "Send Money" },
   });
 
+  // Cash Receivers State
+  const [cashReceivers, setCashReceivers] = useState<
+    { id: string; name: string; designation?: string; phone?: string }[]
+  >([]);
+  const [newReceiverName, setNewReceiverName] = useState("");
+  const [newReceiverDesignation, setNewReceiverDesignation] = useState("");
+  const [newReceiverPhone, setNewReceiverPhone] = useState("");
+  const [addingReceiver, setAddingReceiver] = useState(false);
+
   const fetchRegistrations = async () => {
     try {
       const res = await fetch("/api/admin/reunion", { cache: "no-store" });
@@ -69,8 +78,20 @@ export default function AdminReunionPage() {
     }
   };
 
+  const fetchCashReceivers = () => {
+    fetch("/api/admin/cash-receivers", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && Array.isArray(d.receivers)) {
+          setCashReceivers(d.receivers);
+        }
+      })
+      .catch(() => {});
+  };
+
   useEffect(() => {
     fetchRegistrations();
+    fetchCashReceivers();
     fetch("/api/admin/payment-numbers", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
@@ -80,6 +101,46 @@ export default function AdminReunionPage() {
       })
       .catch(() => {});
   }, []);
+
+  const handleAddCashReceiver = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newReceiverName.trim()) return;
+    setAddingReceiver(true);
+    try {
+      const res = await fetch("/api/admin/cash-receivers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: newReceiverName,
+          designation: newReceiverDesignation,
+          phone: newReceiverPhone,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setNewReceiverName("");
+        setNewReceiverDesignation("");
+        setNewReceiverPhone("");
+        fetchCashReceivers();
+        showToast("ক্যাশ গ্রহণকারী সফলভাবে যুক্ত করা হয়েছে!");
+      } else {
+        alert(data.error || "যোগ করা যায়নি।");
+      }
+    } finally {
+      setAddingReceiver(false);
+    }
+  };
+
+  const handleDeleteCashReceiver = async (id: string) => {
+    if (!confirm("এই ক্যাশ গ্রহণকারীকে তালিকা থেকে সরাতে চান?")) return;
+    const res = await fetch(`/api/admin/cash-receivers/${id}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      fetchCashReceivers();
+      showToast("তালিকা থেকে সরানো হয়েছে।");
+    }
+  };
 
   const handleSavePaymentNumbers = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -265,92 +326,158 @@ export default function AdminReunionPage() {
         </div>
       )}
 
-      {/* Payment Numbers Settings Card */}
+      {/* Payment Numbers & Cash Receivers Settings Card */}
       {showPaymentSettings && (
-        <form
-          onSubmit={handleSavePaymentNumbers}
-          className="bg-white border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-md space-y-4"
-        >
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-amber-600" />
-              <span>পেমেন্ট নম্বর পরিবর্তন করুন (bKash / Nagad / Rocket)</span>
-            </h2>
-          </div>
+        <div className="space-y-5">
+          <form
+            onSubmit={handleSavePaymentNumbers}
+            className="bg-white border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-md space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-amber-600" />
+                <span>পেমেন্ট নম্বর পরিবর্তন করুন (bKash / Nagad / Rocket)</span>
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {(["bKash", "Nagad", "Rocket"] as const).map((provider) => (
-              <div
-                key={provider}
-                className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {(["bKash", "Nagad", "Rocket"] as const).map((provider) => (
+                <div
+                  key={provider}
+                  className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"
+                >
+                  <p className="text-sm font-bold text-slate-900">{provider}</p>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                      নম্বর
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={paymentNumbers[provider].accountNumber}
+                      onChange={(e) =>
+                        setPaymentNumbers((prev) => ({
+                          ...prev,
+                          [provider]: {
+                            ...prev[provider],
+                            accountNumber: e.target.value,
+                          },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                      ধরন (যেমন: Send Money / Personal)
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={paymentNumbers[provider].accountType}
+                      onChange={(e) =>
+                        setPaymentNumbers((prev) => ({
+                          ...prev,
+                          [provider]: {
+                            ...prev[provider],
+                            accountType: e.target.value,
+                          },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowPaymentSettings(false)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
               >
-                <p className="text-sm font-bold text-slate-900">{provider}</p>
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    নম্বর
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={paymentNumbers[provider].accountNumber}
-                    onChange={(e) =>
-                      setPaymentNumbers((prev) => ({
-                        ...prev,
-                        [provider]: {
-                          ...prev[provider],
-                          accountNumber: e.target.value,
-                        },
-                      }))
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-amber-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    ধরন (যেমন: Send Money / Personal)
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={paymentNumbers[provider].accountType}
-                    onChange={(e) =>
-                      setPaymentNumbers((prev) => ({
-                        ...prev,
-                        [provider]: {
-                          ...prev[provider],
-                          accountType: e.target.value,
-                        },
-                      }))
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+                বন্ধ করুন
+              </button>
+              <button
+                type="submit"
+                disabled={savingNumbers}
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow-sm disabled:opacity-50"
+              >
+                {savingNumbers ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Save className="w-3.5 h-3.5" />
+                )}
+                <span>নম্বর সংরক্ষণ করুন</span>
+              </button>
+            </div>
+          </form>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={() => setShowPaymentSettings(false)}
-              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+          {/* Cash Receivers Assignment */}
+          <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+            <h2 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
+              ক্যাশ গ্রহণকারী নির্ধারণ করুন (Cash Payment Receivers)
+            </h2>
+
+            <form
+              onSubmit={handleAddCashReceiver}
+              className="grid grid-cols-1 sm:grid-cols-4 gap-3"
             >
-              বাতিল
-            </button>
-            <button
-              type="submit"
-              disabled={savingNumbers}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow-sm disabled:opacity-50"
-            >
-              {savingNumbers ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Save className="w-3.5 h-3.5" />
-              )}
-              <span>নম্বর সংরক্ষণ করুন</span>
-            </button>
+              <input
+                type="text"
+                required
+                value={newReceiverName}
+                onChange={(e) => setNewReceiverName(e.target.value)}
+                placeholder="প্রতিনিধির নাম *"
+                className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500"
+              />
+              <input
+                type="text"
+                value={newReceiverDesignation}
+                onChange={(e) => setNewReceiverDesignation(e.target.value)}
+                placeholder="পদবি (ঐচ্ছিক)"
+                className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500"
+              />
+              <input
+                type="text"
+                value={newReceiverPhone}
+                onChange={(e) => setNewReceiverPhone(e.target.value)}
+                placeholder="মোবাইল (ঐচ্ছিক)"
+                className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500"
+              />
+              <button
+                type="submit"
+                disabled={addingReceiver}
+                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors disabled:opacity-50"
+              >
+                {addingReceiver ? "যোগ হচ্ছে..." : "+ প্রতিনিধি যোগ করুন"}
+              </button>
+            </form>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {cashReceivers.map((r) => (
+                <div
+                  key={r.id}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
+                >
+                  <span className="font-bold text-slate-900">{r.name}</span>
+                  {r.designation && (
+                    <span className="text-slate-500">({r.designation})</span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteCashReceiver(r.id)}
+                    className="text-rose-500 hover:text-rose-700 font-bold ml-1"
+                    title="Remove"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
-        </form>
+        </div>
       )}
 
       {/* Stat Cards */}
@@ -476,28 +603,47 @@ export default function AdminReunionPage() {
               </div>
 
               {/* Payment Box */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-3 gap-2 text-xs">
-                <div>
-                  <span className="text-slate-500 block text-[10px]">মাধ্যম</span>
-                  <span className="font-bold text-slate-900">
-                    {reg.paymentProvider}
-                  </span>
+              {reg.paymentProvider === "Cash" ? (
+                <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <span className="text-slate-500 block text-[10px]">মাধ্যম</span>
+                    <span className="font-bold text-slate-900">
+                      Cash (হাতে-হাতে)
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block text-[10px]">
+                      ক্যাশ গ্রহণকারী
+                    </span>
+                    <span className="font-bold text-amber-900">
+                      {reg.cashReceiver || "—"}
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-slate-500 block text-[10px]">
-                    প্রেরক নম্বর
-                  </span>
-                  <span className="font-mono font-semibold text-slate-900">
-                    {reg.senderNumber}
-                  </span>
+              ) : (
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-3 gap-2 text-xs">
+                  <div>
+                    <span className="text-slate-500 block text-[10px]">মাধ্যম</span>
+                    <span className="font-bold text-slate-900">
+                      {reg.paymentProvider}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block text-[10px]">
+                      প্রেরক নম্বর
+                    </span>
+                    <span className="font-mono font-semibold text-slate-900">
+                      {reg.senderNumber}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block text-[10px]">TrxID</span>
+                    <span className="font-mono font-bold text-amber-800 break-all">
+                      {reg.transactionId}
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-slate-500 block text-[10px]">TrxID</span>
-                  <span className="font-mono font-bold text-amber-800 break-all">
-                    {reg.transactionId}
-                  </span>
-                </div>
-              </div>
+              )}
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">

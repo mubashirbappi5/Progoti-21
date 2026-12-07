@@ -87,8 +87,12 @@ export default function ReunionRegistrationPage() {
   const [paymentProvider, setPaymentProvider] = useState<string>("bKash");
   const [senderNumber, setSenderNumber] = useState("");
   const [transactionId, setTransactionId] = useState("");
+  const [cashReceiver, setCashReceiver] = useState("");
   const [copiedProvider, setCopiedProvider] = useState<string | null>(null);
   const [paymentNumbers, setPaymentNumbers] = useState(DEFAULT_PAYMENT_NUMBERS);
+  const [cashReceivers, setCashReceivers] = useState<
+    { id: string; name: string; designation?: string; phone?: string }[]
+  >([]);
 
   useEffect(() => {
     fetch("/api/reunion/payment-numbers", { cache: "no-store" })
@@ -96,6 +100,15 @@ export default function ReunionRegistrationPage() {
       .then((d) => {
         if (d.success && d.numbers) {
           setPaymentNumbers(d.numbers);
+        }
+      })
+      .catch(() => {});
+
+    fetch("/api/reunion/cash-receivers", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && Array.isArray(d.receivers)) {
+          setCashReceivers(d.receivers);
         }
       })
       .catch(() => {});
@@ -158,6 +171,7 @@ export default function ReunionRegistrationPage() {
           paymentProvider,
           senderNumber,
           transactionId,
+          cashReceiver,
         }),
       });
 
@@ -388,8 +402,16 @@ export default function ReunionRegistrationPage() {
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg mx-auto">
                   {isBn
-                    ? `ধন্যবাদ ${fullName}! আপনার পেমেন্ট (TrxID: ${transactionId}) বর্তমানে অ্যাডমিন যাচাইয়ের অপেক্ষায় আছে। অনুমোদিত হওয়া মাত্রই ${email} ঠিকানায় আপনার ছবি ও QR কোডসহ আমন্ত্রণপত্র পাঠানো হবে।`
-                    : `Thank you ${fullName}! Your payment (TrxID: ${transactionId}) is pending admin verification. Once approved, your official QR-coded invitation card with your photo will be emailed to ${email}.`}
+                    ? `ধন্যবাদ ${fullName}! আপনার পেমেন্ট (${
+                        paymentProvider === "Cash"
+                          ? `ক্যাশ: ${cashReceiver}`
+                          : `TrxID: ${transactionId}`
+                      }) বর্তমানে অ্যাডমিন যাচাইয়ের অপেক্ষায় আছে। অনুমোদিত হওয়া মাত্রই ${email} ঠিকানায় আপনার ছবি ও QR কোডসহ আমন্ত্রণপত্র পাঠানো হবে।`
+                    : `Thank you ${fullName}! Your payment (${
+                        paymentProvider === "Cash"
+                          ? `Cash: ${cashReceiver}`
+                          : `TrxID: ${transactionId}`
+                      }) is pending admin verification. Once approved, your official QR-coded invitation card with your photo will be emailed to ${email}.`}
                 </p>
 
                 <div className="inline-block px-5 py-3 rounded-2xl bg-amber-50 border border-amber-200">
@@ -603,14 +625,15 @@ export default function ReunionRegistrationPage() {
                   </div>
 
                   {/* Payment Provider Selection */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {PAYMENT_PROVIDERS.map((provider) => {
                       const selected = paymentProvider === provider;
+                      const isCash = provider === "Cash";
                       return (
                         <div
                           key={provider}
                           onClick={() => setPaymentProvider(provider)}
-                          className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
+                          className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
                             selected
                               ? "border-amber-500 bg-amber-50/70 shadow-sm"
                               : "border-slate-200 bg-slate-50 hover:border-amber-300"
@@ -618,91 +641,151 @@ export default function ReunionRegistrationPage() {
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-sm text-slate-900">
-                              {provider}
+                              {isCash ? (isBn ? "ক্যাশ (Cash)" : "Cash") : provider}
                             </span>
                             {selected && (
                               <CheckCircle2 className="w-4 h-4 text-amber-600" />
                             )}
                           </div>
-                          <div className="mt-2 flex items-center justify-between gap-1 text-[11px] text-slate-600">
-                            <div>
-                              <span className="font-mono font-semibold block">
-                                {paymentNumbers[provider]?.accountNumber}
-                              </span>
-                              <span className="text-[10px] text-slate-500">
-                                ({paymentNumbers[provider]?.accountType})
-                              </span>
+                          {isCash ? (
+                            <p className="mt-2 text-[11px] text-slate-600 font-medium">
+                              {isBn ? "হাতে-হাতে জমা দিন" : "Handover in person"}
+                            </p>
+                          ) : (
+                            <div className="mt-2 flex items-center justify-between gap-1 text-[11px] text-slate-600">
+                              <div className="min-w-0">
+                                <span className="font-mono font-semibold block truncate">
+                                  {paymentNumbers[provider]?.accountNumber}
+                                </span>
+                                <span className="text-[10px] text-slate-500">
+                                  ({paymentNumbers[provider]?.accountType})
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleCopyNumber(provider);
+                                }}
+                                className="p-1 rounded bg-white border border-slate-200 hover:bg-slate-100 shrink-0"
+                                title="Copy Number"
+                              >
+                                {copiedProvider === provider ? (
+                                  <Check className="w-3 h-3 text-emerald-600" />
+                                ) : (
+                                  <Copy className="w-3 h-3 text-slate-500" />
+                                )}
+                              </button>
                             </div>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleCopyNumber(provider);
-                              }}
-                              className="p-1 rounded bg-white border border-slate-200 hover:bg-slate-100"
-                              title="Copy Number"
-                            >
-                              {copiedProvider === provider ? (
-                                <Check className="w-3 h-3 text-emerald-600" />
-                              ) : (
-                                <Copy className="w-3 h-3 text-slate-500" />
-                              )}
-                            </button>
-                          </div>
+                          )}
                         </div>
                       );
                     })}
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 leading-relaxed">
-                    {isBn
-                      ? `উপরের নির্বাচিত ${paymentProvider} নম্বরে প্রথমে ৳৫০০ টাকা Send Money করুন, তারপর আপনার প্রেরিত নম্বর ও ট্রানজেকশন আইডি (TrxID) নিচে লিখুন।`
-                      : `First Send Money ৳500 BDT to the selected ${paymentProvider} number above, then enter your sender mobile number and Transaction ID (TrxID) below.`}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {paymentProvider === "Cash" ? (
+                    <div className="space-y-4">
+                      <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 leading-relaxed">
                         {isBn
-                          ? `যে নম্বর থেকে ${paymentProvider} করেছেন`
-                          : `Sender ${paymentProvider} Number`}{" "}
-                        *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={senderNumber}
-                        onChange={(e) => setSenderNumber(e.target.value)}
-                        placeholder="017XXXXXXXX"
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
-                      />
-                      {fieldErrors.senderNumber && (
-                        <p className="text-xs text-rose-600 mt-1">
-                          {fieldErrors.senderNumber}
-                        </p>
-                      )}
-                    </div>
+                          ? "নিচের নির্ধারিত প্রতিনিধিদের মধ্যে আপনি যার কাছে ৳৫০০ ক্যাশ টাকা দিয়েছেন, তার নাম নির্বাচন করে আবেদন জমা দিন।"
+                          : "Select the assigned representative to whom you handed the ৳500 cash payment, then submit your registration."}
+                      </div>
 
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                        {isBn ? "ট্রানজেকশন আইডি (TrxID)" : "Transaction ID (TrxID)"}{" "}
-                        *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={transactionId}
-                        onChange={(e) => setTransactionId(e.target.value)}
-                        placeholder="e.g., B8A7C9D21X"
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:border-amber-500"
-                      />
-                      {fieldErrors.transactionId && (
-                        <p className="text-xs text-rose-600 mt-1">
-                          {fieldErrors.transactionId}
-                        </p>
-                      )}
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {isBn
+                            ? "কার কাছে ক্যাশ টাকা দিয়েছেন? নির্বাচন করুন"
+                            : "Who did you pay cash to? Select receiver"}{" "}
+                          *
+                        </label>
+                        <select
+                          required
+                          value={cashReceiver}
+                          onChange={(e) => setCashReceiver(e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-medium focus:bg-white focus:outline-none focus:border-amber-500"
+                        >
+                          <option value="">
+                            {isBn
+                              ? "-- প্রতিনিধির নাম নির্বাচন করুন --"
+                              : "-- Select Cash Receiver --"}
+                          </option>
+                          {cashReceivers.map((r) => {
+                            const label = [
+                              r.name,
+                              r.designation ? `(${r.designation})` : "",
+                              r.phone ? `- ${r.phone}` : "",
+                            ]
+                              .filter(Boolean)
+                              .join(" ");
+                            return (
+                              <option key={r.id} value={r.name}>
+                                {label}
+                              </option>
+                            );
+                          })}
+                        </select>
+                        {fieldErrors.cashReceiver && (
+                          <p className="text-xs text-rose-600 mt-1">
+                            {fieldErrors.cashReceiver}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <>
+                      <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                        {isBn
+                          ? `উপরের নির্বাচিত ${paymentProvider} নম্বরে প্রথমে ৳৫০০ টাকা Send Money করুন, তারপর আপনার প্রেরিত নম্বর ও ট্রানজেকশন আইডি (TrxID) নিচে লিখুন।`
+                          : `First Send Money ৳500 BDT to the selected ${paymentProvider} number above, then enter your sender mobile number and Transaction ID (TrxID) below.`}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                            {isBn
+                              ? `যে নম্বর থেকে ${paymentProvider} করেছেন`
+                              : `Sender ${paymentProvider} Number`}{" "}
+                            *
+                          </label>
+                          <input
+                            type="tel"
+                            required
+                            value={senderNumber}
+                            onChange={(e) => setSenderNumber(e.target.value)}
+                            placeholder="017XXXXXXXX"
+                            className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-amber-500"
+                          />
+                          {fieldErrors.senderNumber && (
+                            <p className="text-xs text-rose-600 mt-1">
+                              {fieldErrors.senderNumber}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                            {isBn
+                              ? "ট্রানজেকশন আইডি (TrxID)"
+                              : "Transaction ID (TrxID)"}{" "}
+                            *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={transactionId}
+                            onChange={(e) => setTransactionId(e.target.value)}
+                            placeholder="e.g., B8A7C9D21X"
+                            className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:border-amber-500"
+                          />
+                          {fieldErrors.transactionId && (
+                            <p className="text-xs text-rose-600 mt-1">
+                              {fieldErrors.transactionId}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 <button

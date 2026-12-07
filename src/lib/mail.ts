@@ -111,15 +111,15 @@ export async function sendInvitationConfirmationEmail(
               </td>
             </tr>
 
-            <!-- Payment Confirmation Notice -->
+            <!-- Welcome Invitation Notice -->
             <tr>
               <td style="padding:24px 24px 8px;text-align:center;">
-                <span style="display:inline-block;padding:6px 14px;border-radius:999px;background-color:#d1fae5;color:#065f46;font-size:12px;font-weight:bold;">
-                  ✓ পেমেন্ট নিশ্চিত হয়েছে (৳৫০০ PAID)
+                <span style="display:inline-block;padding:6px 14px;border-radius:999px;background-color:#fef3c7;color:#92400e;font-size:12px;font-weight:bold;border:1px solid #fde68a;">
+                  ✨ সাদর আমন্ত্রণ • OFFICIAL INVITATION
                 </span>
-                <p style="margin:14px 0 0;font-size:15px;color:#334155;line-height:1.6;">
+                <p style="margin:14px 0 0;font-size:15px;color:#334155;line-height:1.7;">
                   প্রিয় <strong>${params.fullName}</strong>,<br/>
-                  অভিনন্দন! আপনার পুনর্মিলনী ২০২৭-এর <strong>৳৫০০</strong> পেমেন্ট সফলভাবে যাচাই ও অনুমোদিত হয়েছে। নিচে আপনার অফিসিয়াল আমন্ত্রণপত্র ও QR কোড সংযুক্ত করা হলো।
+                  সোনালী শৈশবের সেই চিরচেনা আড্ডা, হাসি আর অটুট বন্ধুত্বের টানে প্রগতি ২১-এর পুনর্মিলনী ২০২৭-এ আপনাকে জানাই সাদর আমন্ত্রণ! আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে এবং নিচে আপনার অফিসিয়াল আমন্ত্রণপত্র সংযুক্ত করা হলো।
                 </p>
               </td>
             </tr>
@@ -127,39 +127,29 @@ export async function sendInvitationConfirmationEmail(
             <!-- Invitation Card Box -->
             <tr>
               <td style="padding:16px 24px 24px;">
-                <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#fffbeb;border:2px solid #f59e0b;border-radius:16px;padding:20px;">
+                <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#fffbeb;border:2px solid #f59e0b;border-radius:16px;padding:22px;">
                   <tr>
                     <td align="center" style="padding-bottom:14px;">
                       ${
                         parsedPhoto
-                          ? `<img src="cid:participant-photo" alt="${params.fullName}" width="110" height="110" style="width:110px;height:110px;object-fit:cover;border-radius:16px;border:3px solid #f59e0b;" />`
+                          ? `<img src="cid:participant-photo" alt="${params.fullName}" width="116" height="116" style="width:116px;height:116px;object-fit:cover;border-radius:16px;border:3px solid #f59e0b;" />`
                           : ""
                       }
-                      <h2 style="margin:12px 0 4px;font-size:20px;color:#0f172a;">${params.fullName}</h2>
-                      <p style="margin:0;font-size:13px;color:#92400e;font-weight:bold;">
-                        রেজিস্ট্রেশন আইডি: ${params.registrationCode}
+                      <h2 style="margin:12px 0 4px;font-size:21px;color:#0f172a;">${params.fullName}</h2>
+                      <p style="margin:0;font-size:12px;color:#92400e;font-weight:bold;">
+                        Pass ID: ${params.registrationCode} • T-Shirt: ${params.tshirtSize}
                       </p>
                     </td>
                   </tr>
 
                   <tr>
                     <td>
-                      <table width="100%" cellpadding="6" cellspacing="0" style="background-color:#ffffff;border-radius:12px;border:1px solid #fde68a;font-size:13px;color:#334155;">
+                      <table width="100%" cellpadding="10" cellspacing="0" style="background-color:#ffffff;border-radius:12px;border:1px solid #fde68a;font-size:13px;color:#334155;text-align:center;">
                         <tr>
-                          <td><strong>মোবাইল:</strong></td>
-                          <td align="right">${params.mobileNumber}</td>
-                        </tr>
-                        <tr>
-                          <td><strong>টি-শার্ট সাইজ:</strong></td>
-                          <td align="right"><strong>${params.tshirtSize}</strong></td>
-                        </tr>
-                        <tr>
-                          <td><strong>পেমেন্ট মাধ্যম:</strong></td>
-                          <td align="right">${params.paymentProvider} (TrxID: ${params.transactionId})</td>
-                        </tr>
-                        <tr>
-                          <td><strong>পরিশোধিত ফি:</strong></td>
-                          <td align="right" style="color:#059669;font-weight:bold;">৳৫০০ (অনুমোদিত)</td>
+                          <td>
+                            <strong>অনুষ্ঠানস্থল:</strong> শামসুন্নাহার-ওসমান গনি শিক্ষানিকেতন প্রাঙ্গণ<br/>
+                            <span style="font-size:12px;color:#64748b;">আপনার উপস্থিতিই আমাদের এই মিলনমেলাকে করবে আরও প্রাণবন্ত ও স্মরণীয়।</span>
+                          </td>
                         </tr>
                       </table>
                     </td>
@@ -169,7 +159,7 @@ export async function sendInvitationConfirmationEmail(
                     <td align="center" style="padding-top:18px;">
                       <img src="cid:invitation-qr" alt="Invitation QR Code" width="160" height="160" style="width:160px;height:160px;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;padding:6px;" />
                       <p style="margin:8px 0 0;font-size:11px;color:#78350f;">
-                        অনুষ্ঠানের দিন প্রবেশপথে এই QR কোডটি প্রদর্শন করুন
+                        অনুষ্ঠানের দিন প্রবেশপথে এই আমন্ত্রণপত্র ও QR কোডটি প্রদর্শন করুন
                       </p>
                     </td>
                   </tr>

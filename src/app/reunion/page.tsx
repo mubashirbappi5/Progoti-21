@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   User,
@@ -32,10 +32,13 @@ import {
   REUNION_FEE,
 } from "@/lib/reunion-validations";
 
-const PAYMENT_NUMBERS: Record<string, string> = {
-  bKash: "01700-000000 (Send Money)",
-  Nagad: "01800-000000 (Send Money)",
-  Rocket: "01900-000000 (Send Money)",
+const DEFAULT_PAYMENT_NUMBERS: Record<
+  string,
+  { accountNumber: string; accountType: string }
+> = {
+  bKash: { accountNumber: "01700-000000", accountType: "Send Money" },
+  Nagad: { accountNumber: "01800-000000", accountType: "Send Money" },
+  Rocket: { accountNumber: "01900-000000", accountType: "Send Money" },
 };
 
 function compressImageToDataUrl(file: File): Promise<string> {
@@ -85,6 +88,18 @@ export default function ReunionRegistrationPage() {
   const [senderNumber, setSenderNumber] = useState("");
   const [transactionId, setTransactionId] = useState("");
   const [copiedProvider, setCopiedProvider] = useState<string | null>(null);
+  const [paymentNumbers, setPaymentNumbers] = useState(DEFAULT_PAYMENT_NUMBERS);
+
+  useEffect(() => {
+    fetch("/api/reunion/payment-numbers", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && d.numbers) {
+          setPaymentNumbers(d.numbers);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -118,7 +133,7 @@ export default function ReunionRegistrationPage() {
   };
 
   const handleCopyNumber = (provider: string) => {
-    const num = PAYMENT_NUMBERS[provider].split(" ")[0];
+    const num = paymentNumbers[provider]?.accountNumber || "";
     navigator.clipboard.writeText(num);
     setCopiedProvider(provider);
     setTimeout(() => setCopiedProvider(null), 2000);
@@ -610,9 +625,14 @@ export default function ReunionRegistrationPage() {
                             )}
                           </div>
                           <div className="mt-2 flex items-center justify-between gap-1 text-[11px] text-slate-600">
-                            <span className="font-mono font-semibold">
-                              {PAYMENT_NUMBERS[provider].split(" ")[0]}
-                            </span>
+                            <div>
+                              <span className="font-mono font-semibold block">
+                                {paymentNumbers[provider]?.accountNumber}
+                              </span>
+                              <span className="text-[10px] text-slate-500">
+                                ({paymentNumbers[provider]?.accountType})
+                              </span>
+                            </div>
                             <button
                               type="button"
                               onClick={(e) => {

@@ -57,6 +57,13 @@ export const leadershipMembers = pgTable("leadership_members", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+export const paymentSettings = pgTable("payment_settings", {
+  provider: varchar("provider", { length: 32 }).primaryKey(),
+  accountNumber: varchar("account_number", { length: 64 }).notNull(),
+  accountType: varchar("account_type", { length: 64 }).default("Send Money").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export type ReunionSubmission = typeof reunionSubmissions.$inferSelect;
 export type NewReunionSubmission = typeof reunionSubmissions.$inferInsert;
 

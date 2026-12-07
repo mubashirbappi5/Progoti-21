@@ -17,7 +17,19 @@ import {
   Award,
   Check,
   X,
+  CalendarClock,
+  Save,
 } from "lucide-react";
+
+function toDateTimeLocal(iso: string): string {
+  if (!iso) return "";
+  // Extract YYYY-MM-DDTHH:mm if already ISO-like
+  const m = iso.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/);
+  if (m) return m[1];
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  return d.toISOString().slice(0, 16);
+}
 
 interface Member {
   id: string;
@@ -46,6 +58,11 @@ export default function AdminLeadershipPage() {
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
+  // Countdown & Start Date Settings
+  const [termStart, setTermStart] = useState("2024-08-24T00:00");
+  const [termEnd, setTermEnd] = useState("2027-08-24T00:00");
+  const [savingSettings, setSavingSettings] = useState(false);
+
   const fetchMembers = async () => {
     try {
       const res = await fetch("/api/admin/leadership", { cache: "no-store" });
@@ -66,7 +83,51 @@ export default function AdminLeadershipPage() {
 
   useEffect(() => {
     fetchMembers();
+    fetch("/api/admin/leadership/settings", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && d.settings) {
+          setTermStart(toDateTimeLocal(d.settings.termStart));
+          setTermEnd(toDateTimeLocal(d.settings.termEnd));
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  const handleSetThreeYears = () => {
+    if (!termStart) return;
+    const d = new Date(termStart);
+    if (isNaN(d.getTime())) return;
+    d.setFullYear(d.getFullYear() + 3);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const formatted = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(
+      d.getDate()
+    )}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    setTermEnd(formatted);
+  };
+
+  const handleSaveSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingSettings(true);
+    try {
+      const startIso = termStart.includes("+") ? termStart : `${termStart}:00+06:00`;
+      const endIso = termEnd.includes("+") ? termEnd : `${termEnd}:00+06:00`;
+
+      const res = await fetch("/api/admin/leadership/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ termStart: startIso, termEnd: endIso }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast(data.message);
+      } else {
+        alert(data.error || "সেটিংস সংরক্ষণ করা যায়নি।");
+      }
+    } finally {
+      setSavingSettings(false);
+    }
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -212,6 +273,69 @@ export default function AdminLeadershipPage() {
           {toast}
         </div>
       )}
+
+      {/* Countdown & Starting Date Settings */}
+      <form
+        onSubmit={handleSaveSettings}
+        className="bg-white border border-amber-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <CalendarClock className="w-4 h-4 text-amber-600" />
+            <span>প্যানেলের শুরুর সময় ও কাউন্টডাউন সেটিংস</span>
+          </h2>
+          <button
+            type="button"
+            onClick={handleSetThreeYears}
+            className="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 self-start sm:self-auto transition-colors"
+          >
+            + ৩ বছর অটো সেট করুন
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              শুরুর তারিখ ও সময় (Start Time)
+            </label>
+            <input
+              type="datetime-local"
+              required
+              value={termStart}
+              onChange={(e) => setTermStart(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              কাউন্টডাউন শেষের সময় (End Time)
+            </label>
+            <input
+              type="datetime-local"
+              required
+              value={termEnd}
+              onChange={(e) => setTermEnd(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500"
+            />
+          </div>
+
+          <div>
+            <button
+              type="submit"
+              disabled={savingSettings}
+              className="w-full py-2.5 px-5 rounded-xl font-bold text-sm bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            >
+              {savingSettings ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Save className="w-4 h-4" />
+              )}
+              <span>সময় ও কাউন্টডাউন সেভ করুন</span>
+            </button>
+          </div>
+        </div>
+      </form>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Add / Edit Form */}

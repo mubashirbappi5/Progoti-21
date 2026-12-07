@@ -49,6 +49,10 @@ export default function LeadershipPage() {
     "coordinator"
   );
   const [members, setMembers] = useState<LeadershipMember[]>([]);
+  const [termSettings, setTermSettings] = useState({
+    termStart: "2024-08-24T00:00:00+06:00",
+    termEnd: "2027-08-24T00:00:00+06:00",
+  });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -58,10 +62,31 @@ export default function LeadershipPage() {
         if (data.success && Array.isArray(data.members)) {
           setMembers(data.members);
         }
+        if (data.success && data.termSettings) {
+          setTermSettings(data.termSettings);
+        }
       })
       .catch((err) => console.error("Failed loading leadership:", err))
       .finally(() => setLoading(false));
   }, []);
+
+  const formatTermDate = (iso: string) => {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    } catch {
+      return iso;
+    }
+  };
+
+  const dynamicTermLabel =
+    lang === "bn"
+      ? `প্যানেল মেয়াদকাল: ${formatTermDate(termSettings.termStart)} – ${formatTermDate(termSettings.termEnd)}`
+      : `Panel Term: ${formatTermDate(termSettings.termStart)} – ${formatTermDate(termSettings.termEnd)}`;
 
   const panelMembers = members.filter((m) => m.panel === activeTab);
   const level1 = panelMembers.filter((m) => m.level === 1);
@@ -92,14 +117,17 @@ export default function LeadershipPage() {
             {l.subtitle}
           </p>
 
-          {/* 3-Year Tenure Pill */}
+          {/* Dynamic Tenure Pill */}
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-white border border-amber-300 shadow-sm text-xs sm:text-sm font-bold text-slate-800">
             <CalendarClock className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="text-amber-800">{l.termBadge}</span>
+            <span className="text-amber-800">{dynamicTermLabel}</span>
           </div>
 
-          {/* Live 3-Year Countdown (24 Aug 2026 - 24 Aug 2029) */}
-          <TermCountdown />
+          {/* Live Countdown */}
+          <TermCountdown
+            termStart={termSettings.termStart}
+            termEnd={termSettings.termEnd}
+          />
         </div>
       </section>
 

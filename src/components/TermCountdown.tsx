@@ -4,8 +4,8 @@ import React, { useEffect, useState } from "react";
 import { Clock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const TERM_START = new Date("2024-08-24T00:00:00+06:00").getTime();
-const TERM_END = new Date("2027-08-24T00:00:00+06:00").getTime();
+const DEFAULT_START = "2024-08-24T00:00:00+06:00";
+const DEFAULT_END = "2027-08-24T00:00:00+06:00";
 
 function toBanglaDigits(num: number | string): string {
   const map: Record<string, string> = {
@@ -32,14 +32,16 @@ interface TimeLeft {
   expired: boolean;
 }
 
-function calcTimeLeft(): TimeLeft {
+function calcTimeLeft(startIso: string, endIso: string): TimeLeft {
+  const startMs = new Date(startIso).getTime();
+  const endMs = new Date(endIso).getTime();
   const now = Date.now();
-  const diff = TERM_END - now;
-  const total = TERM_END - TERM_START;
-  const elapsed = Math.min(Math.max(now - TERM_START, 0), total);
+  const diff = endMs - now;
+  const total = Math.max(endMs - startMs, 1);
+  const elapsed = Math.min(Math.max(now - startMs, 0), total);
   const progressPercent = Math.round((elapsed / total) * 100);
 
-  if (diff <= 0) {
+  if (diff <= 0 || isNaN(diff)) {
     return {
       days: 0,
       hours: 0,
@@ -58,18 +60,24 @@ function calcTimeLeft(): TimeLeft {
   return { days, hours, minutes, seconds, progressPercent, expired: false };
 }
 
-export default function TermCountdown() {
+export default function TermCountdown({
+  termStart = DEFAULT_START,
+  termEnd = DEFAULT_END,
+}: {
+  termStart?: string;
+  termEnd?: string;
+}) {
   const { lang } = useLanguage();
   const isBn = lang === "bn";
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    setTimeLeft(calcTimeLeft());
+    setTimeLeft(calcTimeLeft(termStart, termEnd));
     const timer = setInterval(() => {
-      setTimeLeft(calcTimeLeft());
+      setTimeLeft(calcTimeLeft(termStart, termEnd));
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [termStart, termEnd]);
 
   const fmt = (n: number, pad = 2) => {
     const str = String(n).padStart(pad, "0");
@@ -97,8 +105,8 @@ export default function TermCountdown() {
           <span>
             {timeLeft.expired
               ? isBn
-                ? "প্যানেলের ৩ বছর মেয়াদ পূর্ণ হয়েছে"
-                : "3-Year Panel Term Completed"
+                ? "প্যানেলের মেয়াদ পূর্ণ হয়েছে"
+                : "Panel Term Completed"
               : isBn
               ? "মেয়াদকালের লাইভ কাউন্টডাউন"
               : "Live Term Countdown"}
